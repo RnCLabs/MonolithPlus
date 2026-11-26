@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-br">
   <head>
-    <link rel="icon" type="image/x-icon" href="icon.ico">
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAA5ZDbSAAADUUlEQVR42u3Zy4ubVRiA8ScZRnFQBIsbwclGFFQQBBEE3am7zF50IQpiwREUHNfCCCoIunBREfECkZauKoXvZFK1giAUxUvFhdChVKxWSs0wOUl1coQhiy46mUun05zD84P3D8j75JzvI2Gc2KHRCyzEQBUDZ2JgEAPJ2fmMdvh3DJyKbY7HigO9wEurSzyQDjLFXohtZmOgFQNrBtnTudAPHBq0mUsnmOZq6AeasU3XZV/bGZ3y17pL7Nu9uBXzMTB0uRM1KzGwmI4wc8Un1yt5ome5H2ju+JnrtZzJVLyXjnI92xEDLZeXz/QD360GbmMrYoeGV3OmV/YSd7KZXmDBZWU7f20aOQYqF5X1LI+7ruvAPShnjSn4fMMXL39+LOftmstxOUW9XTcNXPYspyPMGLjsWeQSdd9RijPfXWKfgct14/SQF7MIfMNjuzszj8Otc3DHE/Doy/DCO9DqwNnzlGZ/OsH0xD+DYW+mViM9ch/pg1dI3aNlPIsHbea8okdSguM/wDNvwr1Pw8cVpJT9Z3rSEzxmHryb9NOHWZ/iC+kgU57gDXz7Czy0Hw5/Ra5u7t3C/QYeYyXCU6/Du4fJUm3Iw17RW5w3nsvymn7fE7xFrx7I8LqucZeBtygleP5t+O138pG43cDbfCY/+xakRC5uMvAO3q4/CQYu2uKn8O9/5OA6A+/A6T/h0JdMLP8u3AUfVQYu2tc/wtnzBi5WSvDF9wYu2jc/G7hov542cNFO/WHgov2zauCirfYNXLSUDCwDy8AysAxsYBlYBpaBZWAZWAaWgQ0sA8vAMrAMLAPLwAaWgWVgGVgGloFlYAPLwDKwDCwDy8AysAxsYBlYBpaBZWAZWAY2sAwsA8vAMrAMLAMbWAaWgWVgGVgGloFlYAPLwDKwDCwDy8AysIFVnhhITrnjCfaKloE10YEvuoZiXawD59xDsc7VgZPuoVgn6wmOuYcyJThWr03xGTB0HcUZjtpCDLT8UaC4aQHUAaixQI0Vv/SFqLGy3vRS/UAzBtb85mc/a/1Ak8vpV8wbOfO4FfNsbHSS23RdVmbTpjs6uZuLbWZjoOVpzmLW1lu1mWW7YodGL7AQA1UMnImBgQu95jMYtajW23RojGv4P+Y6wIk1Plm5AAAAAElFTkSuQmCC">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Monolith+</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Noto+Sans:wght@400;700&display=swap">
     <style>
       body {
         margin: 0;
@@ -13,6 +16,7 @@
         background-color: #0e1324;
         color: #ffffff;
         overflow: hidden;
+        cursor: url('/cursor_arrow.cur'), auto;
       }
 
       header {
@@ -55,6 +59,7 @@
         cursor: pointer;
         font-weight: bold;
         transition: background-color 0.2s ease;
+        cursor: url('/cursor_arrow.cur'), auto;
       }
 
       .actions button:hover {
@@ -127,6 +132,7 @@
         align-items: center;
         gap: 5px;
         flex-shrink: 0; /* Impede que as abas encolham */
+        cursor: url('/cursor_arrow.cur'), auto;
       }
 
       .tab-button:hover {
@@ -196,6 +202,7 @@
         margin-left: 10px; /* Espaço após as abas */
         flex-shrink: 0;
         transition: background-color 0.5s ease, border-color 0.5s ease, color 1s ease, box-shadow 0.5s ease;
+        cursor: url('/cursor_arrow.cur'), auto;
       }
 
       .add-tab-button:hover {
@@ -917,6 +924,336 @@
         }
       }
 
+
+      /* =====================================================================
+         v1.5 — Menu lateral, barra flutuante, opções, fundos, fontes, i18n
+         ===================================================================== */
+      :root {
+        --fs: 16px;
+        --lh: calc(var(--fs) * 1.6);
+        --editor-font: Consolas, monospace;
+        --gold: #ffd54a;
+        --panel-a: #1d3157;
+        --panel-b: #142242;
+      }
+      .title { padding-left: 44px; }
+      .menu-toggle-btn {
+        width: 40px; height: 40px;
+        border-radius: 10px;
+        border: 1px solid rgba(255,255,255,0.18);
+        background: rgba(255,255,255,0.04);
+        color: #fff; font-size: 18px;
+        display: flex; align-items: center; justify-content: center;
+        cursor: pointer;
+        transition: background-color .25s ease, color .25s ease, box-shadow .25s ease;
+      }
+      .menu-toggle-btn:hover { background: rgba(255,255,255,0.1); color: var(--gold); box-shadow: 0 0 10px rgba(255,215,0,.35); }
+
+      /* ---------- Abas (maiores) ---------- */
+      .tabs-container { height: 54px; }
+      .editor-container { top: 116px; }
+      .tab-button {
+        user-select: none; font-size: 15px; font-family: Consolas, monospace;
+        padding: 8px 16px; min-width: 120px; gap: 10px;
+        border-radius: 4px 12px 4px 4px; justify-content: space-between;
+      }
+      .tab-button.active { top: 8px; }
+      .tab-button .tab-title { pointer-events: none; }
+      .tab-button.editing { cursor: text; }
+      .tab-close-button { font-size: 18px; padding: 0 4px; margin-left: 0; }
+      .tab-title-input { width: 150px; font-size: 15px; padding: 2px 6px; }
+      .add-tab-button { width: 32px; height: 32px; padding: 0; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+
+      /* ---------- Editor: fonte e tamanho ---------- */
+      .editor-container { font-size: var(--fs); background-attachment: local; }
+      .line-content { font-family: var(--editor-font); }
+
+      /* ---------- Fundos ---------- */
+      .editor-container.bg-grid {
+        background-image:
+          linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+      .editor-container.bg-dots {
+        background-image: radial-gradient(rgba(255,255,255,0.16) 1.2px, transparent 1.7px);
+        background-size: 22px 22px;
+      }
+      .editor-container.bg-lines {
+        background-image: repeating-linear-gradient(to bottom,
+          transparent 0, transparent calc(var(--lh) - 1px),
+          rgba(120,160,255,0.16) calc(var(--lh) - 1px), rgba(120,160,255,0.16) var(--lh));
+        background-position: 0 20px;
+      }
+      .editor-container.bg-code {
+        background-color: #0b1020;
+        background-image:
+          linear-gradient(to right, #0d152b 0, #0d152b 74px, rgba(255,213,74,0.18) 74px, rgba(255,213,74,0.18) 75px, transparent 75px),
+          repeating-linear-gradient(to right, rgba(255,255,255,0.055) 0, rgba(255,255,255,0.055) 1px, transparent 1px, transparent 4ch);
+        background-position: 0 0, 86px 0;
+        background-repeat: repeat-y, repeat;
+        font-family: Consolas, monospace;
+      }
+      .editor-container.bg-code .line-number { color: #3f4d6e; font-weight: normal; }
+      .editor-container.bg-code .line:focus-within { background: rgba(110,140,255,0.06); }
+      .editor-container.bg-code .line:focus-within .line-number { color: var(--gold); }
+      .editor-container.bg-code .line-content:focus-within { outline: none; box-shadow: none; }
+      .editor-container.bg-code .line-content { caret-color: var(--gold); }
+      /* Realce de sintaxe (somente no fundo Código) */
+      .editor-container.bg-code .syn-brace { color: #ffd700; }
+      .editor-container.bg-code .syn-bracket { color: #da70d6; }
+      .editor-container.bg-code .syn-paren { color: #4fc1ff; }
+      .editor-container.bg-code .syn-angle { color: #569cd6; }
+      .editor-container.bg-code .syn-dquote { color: #ce9178; }
+      .editor-container.bg-code .syn-squote { color: #4ec9b0; }
+
+      /* ---------- Overlay + menu lateral ---------- */
+      .side-overlay {
+        position: fixed; inset: 0; z-index: 10040;
+        background: rgba(5,8,18,0.45);
+        backdrop-filter: blur(3px);
+        opacity: 0; pointer-events: none;
+        transition: opacity .3s ease;
+      }
+      .side-overlay.open { opacity: 1; pointer-events: auto; }
+      .side-menu {
+        position: fixed; top: 0; right: 0; bottom: 0;
+        width: min(380px, 92vw);
+        z-index: 10050;
+        background: linear-gradient(160deg, var(--panel-a) 0%, var(--panel-b) 100%);
+        box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+        transform: translateX(105%);
+        transition: transform .32s cubic-bezier(.2,.8,.2,1);
+        display: flex; flex-direction: column;
+        font-family: "Segoe UI", system-ui, sans-serif;
+      }
+      .side-menu.open { transform: translateX(0); }
+      .side-menu-head { display: flex; justify-content: flex-end; padding: 14px 16px 6px; }
+      .side-close {
+        width: 44px; height: 44px; border-radius: 12px; border: none;
+        background: #eef2f8; color: #1b2a4a; font-size: 22px; cursor: pointer;
+        transition: transform .2s ease, background-color .2s ease;
+      }
+      .side-close:hover { transform: scale(1.06); background: #fff; }
+      .side-scroll { flex: 1; overflow-y: auto; padding: 4px 18px 18px; }
+      .side-card {
+        border: 1px solid rgba(255,255,255,0.14);
+        background: rgba(255,255,255,0.05);
+        border-radius: 16px; padding: 14px 16px; margin-bottom: 20px;
+      }
+      .side-label { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: #aab6cf; font-weight: 700; margin: 0 0 10px; }
+      .side-status-top { display: flex; gap: 12px; align-items: center; }
+      .side-avatar {
+        width: 48px; height: 48px; border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #ffe680, #f3b51b);
+        display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;
+        box-shadow: 0 0 12px rgba(255,213,74,0.35);
+        transition: transform .3s ease;
+      }
+      .side-avatar.evolve { animation: evolve .9s ease; }
+      @keyframes evolve { 0% { transform: scale(1); } 40% { transform: scale(1.35) rotate(-8deg); box-shadow: 0 0 26px rgba(255,213,74,.9); } 100% { transform: scale(1); } }
+      .side-status-name { font-weight: 800; font-size: 17px; color: #fff; }
+      .side-status-name small { font-weight: 600; font-size: 12px; color: #ffe27a; margin-left: 4px; }
+      .side-status-sub { font-size: 12px; color: #b8c3da; margin-top: 2px; }
+      .side-status-sub.warn { color: #ffcf6b; cursor: pointer; text-decoration: underline dotted; }
+      .stage-path { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding: 6px 8px; border-radius: 10px; background: rgba(0,0,0,0.18); }
+      .stage-path span { font-size: 16px; filter: grayscale(1); opacity: .35; transition: all .3s ease; cursor: default; }
+      .stage-path span.done { filter: none; opacity: .85; }
+      .stage-path span.cur { filter: none; opacity: 1; transform: scale(1.3); text-shadow: 0 0 8px rgba(255,213,74,.8); }
+      .stage-next { font-size: 11px; color: #b8c3da; margin-top: 6px; text-align: center; }
+      .lvl-bar { position: relative; margin-top: 10px; height: 20px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); overflow: hidden; }
+      .lvl-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #ffb35a, #ffd54a); border-radius: 12px; transition: width .4s ease; }
+      .lvl-text { position: relative; text-align: center; font-size: 12px; font-weight: 700; color: #fff; line-height: 20px; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+      .side-mini-row { display: flex; gap: 8px; margin-top: 12px; }
+      .side-mini {
+        flex: 1; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04);
+        border-radius: 10px; padding: 8px 10px; color: #fff; font-size: 13px; font-weight: 700;
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+      }
+      .side-mini small { color: #b8c3da; font-weight: 500; }
+
+      .side-nav { list-style: none; margin: 0 0 18px; padding: 0; }
+      .side-item {
+        position: relative; display: flex; align-items: center; gap: 14px;
+        padding: 8px 12px; margin: 2px 0; border-radius: 12px;
+        color: #eef2fb; font-size: 15px; font-weight: 600; cursor: pointer;
+        transition: background-color .2s ease, color .2s ease;
+        user-select: none;
+      }
+      .side-item:hover { background: #f2f5fa; color: #1b2a4a; }
+      .side-item:hover::before {
+        content: ""; position: absolute; left: -6px; top: 8px; bottom: 8px; width: 4px; border-radius: 3px; background: var(--gold);
+      }
+      .side-ico {
+        width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+        background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 16px;
+      }
+      .side-item:hover .side-ico { background: #1b2a4a; }
+      .side-item .side-right { margin-left: auto; font-size: 12px; opacity: .8; }
+      .side-sub { list-style: none; margin: 0 0 6px 60px; padding: 0; display: none; }
+      .side-sub.open { display: block; }
+      .side-sub li { padding: 6px 10px; border-radius: 8px; font-size: 13px; color: #d7def0; cursor: pointer; }
+      .side-sub li:hover { background: rgba(255,255,255,0.1); color: var(--gold); }
+      .switch { width: 36px; height: 20px; border-radius: 20px; background: rgba(255,255,255,0.2); position: relative; transition: background .25s ease; flex-shrink: 0; }
+      .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .25s ease; }
+      .switch.on { background: #f3b51b; }
+      .switch.on::after { left: 18px; }
+      .side-item .switch { margin-left: auto; }
+
+      /* ---------- Gráfico de palavras ---------- */
+      .wc-card { background: #0f1424; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 14px 14px 10px; }
+      .wc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+      .wc-title { display: flex; align-items: center; gap: 8px; color: #c7cfdf; font-size: 13px; }
+      .wc-title .side-ico { width: 28px; height: 28px; font-size: 13px; background: rgba(255,120,60,0.12); }
+      .wc-select { background: #1b2133; color: #fff; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 4px 10px; font-size: 12px; max-width: 150px; outline: none; cursor: pointer; }
+      .wc-stats { display: flex; align-items: flex-end; justify-content: space-between; margin: 4px 2px 10px; }
+      .wc-big { font-size: 34px; font-weight: 300; color: #fff; line-height: 1; }
+      .wc-big small { font-size: 13px; color: #9aa3b8; margin-left: 4px; }
+      .wc-delta { font-size: 12px; margin-top: 6px; }
+      .wc-delta.up { color: #4ade80; } .wc-delta.down { color: #f87171; } .wc-delta.eq { color: #9aa3b8; }
+      .wc-side { text-align: right; font-size: 11px; color: #9aa3b8; line-height: 1.5; }
+      .wc-side b { color: #e6e9f2; font-weight: 600; }
+      .wc-chart { display: flex; align-items: flex-end; justify-content: space-between; gap: 4px; height: 128px; padding-top: 26px; }
+      .wc-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; cursor: default; }
+      .wc-track { position: relative; flex: 1; width: 100%; max-width: 16px; border-radius: 10px; background: #161b2b; display: flex; align-items: flex-end; }
+      .wc-fill { width: 100%; border-radius: 10px; min-height: 4px; background: linear-gradient(to top, rgba(120,40,20,0.55), #e8653a 70%, #ff8a50); transition: background .25s ease, box-shadow .25s ease, filter .25s ease; }
+      .wc-fill.zero { background: #23293b; }
+      .wc-col.today .wc-fill:not(.zero) { background: linear-gradient(to top, rgba(140,50,25,0.6), #ff7a45 60%, #ffb07a); }
+      .wc-tip { position: absolute; left: 50%; transform: translate(-50%, -6px); bottom: 100%; background: #fff; color: #111; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 10px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+      .wc-col:hover .wc-fill { background: linear-gradient(to top, #8a6a08, #ffd54a 70%, #fff1a8); box-shadow: 0 0 12px 3px rgba(255,213,74,0.65); filter: brightness(1.1); }
+      .wc-col:hover .wc-tip { opacity: 1; transform: translate(-50%, -10px); }
+      .wc-day { font-size: 10px; color: #6f7890; }
+      .wc-col.today .wc-day { color: #fff; font-weight: 700; }
+      .wc-caption { text-align: center; font-size: 11px; color: #8d96ab; margin-top: 8px; min-height: 14px; }
+
+      /* ---------- Idiomas ---------- */
+      .lang-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; padding: 12px 0 4px; }
+      .lang-btn { display: flex; align-items: center; gap: 5px; border: 1px solid transparent; background: transparent; color: #b8c3da; font-size: 11px; padding: 4px 6px; border-radius: 8px; cursor: pointer; opacity: .6; transition: opacity .2s ease, border-color .2s ease, background-color .2s ease; }
+      .lang-btn:hover { opacity: 1; background: rgba(255,255,255,0.06); }
+      .lang-btn.active { opacity: 1; border-color: rgba(255,213,74,0.6); color: #fff; }
+      .lang-btn svg { width: 22px; height: 15px; border-radius: 2px; display: block; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+
+      /* ---------- Tela de Opções ---------- */
+      .opt-modal { position: fixed; inset: 0; z-index: 10100; display: none; align-items: center; justify-content: center; background: rgba(5,8,18,0.6); backdrop-filter: blur(3px); }
+      .opt-modal.open { display: flex; }
+      .opt-window { width: min(880px, 94vw); height: min(620px, 90vh); background: linear-gradient(160deg, var(--panel-a), var(--panel-b)); border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); overflow: hidden; display: flex; font-family: "Segoe UI", system-ui, sans-serif; position: relative; }
+      .opt-nav { width: 230px; padding: 20px 14px; border-right: 1px solid rgba(255,255,255,0.08); flex-shrink: 0; overflow-y: auto; }
+      .opt-nav h2 { margin: 0 0 18px 8px; font-size: 20px; color: #fff; }
+      .opt-nav .side-item.active { background: #f2f5fa; color: #1b2a4a; }
+      .opt-nav .side-item.active::before { content: ""; position: absolute; left: -6px; top: 8px; bottom: 8px; width: 4px; border-radius: 3px; background: var(--gold); }
+      .opt-nav .side-item.active .side-ico { background: #1b2a4a; }
+      .opt-body { flex: 1; padding: 26px 28px; overflow-y: auto; color: #e8ecf6; }
+      .opt-section { display: none; }
+      .opt-section.active { display: block; }
+      .opt-section h3 { margin: 0 0 16px; font-size: 18px; }
+      .opt-group { border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+      .opt-group-title { font-weight: 700; margin-bottom: 6px; }
+      .opt-desc { font-size: 13px; color: #b8c3da; margin-bottom: 10px; line-height: 1.45; }
+      .opt-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .opt-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+      .opt-btn { border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); color: #fff; padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 13px; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+      .opt-btn:hover { background: #f2f5fa; color: #1b2a4a; }
+      .opt-btn.gold { background: #ffd54a; color: #1b2a4a; border-color: #ffd54a; }
+      .opt-btn.gold:hover { background: #ffe27a; }
+      .opt-btn.danger-lite:hover { background: #ff4d4d; color: #fff; border-color: #ff4d4d; }
+      .folder-pill { font-family: Consolas, monospace; font-size: 13px; background: rgba(0,0,0,0.25); border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; color: #ffe27a; word-break: break-all; }
+      .tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+      .tile { border: 2px solid rgba(255,255,255,0.1); border-radius: 12px; overflow: hidden; cursor: pointer; background: #0e1324; transition: border-color .2s ease, box-shadow .2s ease; text-align: center; color: #dfe5f2; font-size: 12px; font-weight: 600; }
+      .tile:hover { border-color: rgba(255,213,74,0.5); }
+      .tile.active { border-color: var(--gold); box-shadow: 0 0 12px rgba(255,213,74,0.4); }
+      .tile.disabled { opacity: .4; cursor: not-allowed; }
+      .tile-prev { height: 64px; background-color: #0e1324; }
+      .tile-prev.bg-grid { background-image: linear-gradient(rgba(255,255,255,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.09) 1px, transparent 1px); background-size: 12px 12px; }
+      .tile-prev.bg-dots { background-image: radial-gradient(rgba(255,255,255,0.25) 1px, transparent 1.5px); background-size: 11px 11px; }
+      .tile-prev.bg-lines { background-image: repeating-linear-gradient(to bottom, transparent 0 12px, rgba(120,160,255,0.3) 12px 13px); }
+      .tile-prev.bg-code { background-color: #0b1020; background-image: linear-gradient(to right, #0d152b 0 22px, rgba(255,213,74,0.3) 22px 23px, transparent 23px), repeating-linear-gradient(to right, rgba(255,255,255,0.08) 0 1px, transparent 1px 14px); background-position: 0 0, 30px 0; font-family: Consolas, monospace; font-size: 13px; text-align: left; padding: 8px 0 0 30px; box-sizing: border-box; color: #cdd6f4; }
+      .tile-font { height: 64px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff; background: #0e1324; }
+      .tile-label { padding: 6px 4px; border-top: 1px solid rgba(255,255,255,0.08); }
+      .range-row { display: flex; align-items: center; gap: 12px; }
+      .range-row input[type=range] { flex: 1; accent-color: #ffd54a; }
+      .range-val { font-family: Consolas, monospace; color: #ffe27a; min-width: 44px; text-align: right; }
+      .net-note { font-size: 12px; color: #ffcf6b; margin-top: 8px; display: none; }
+      .net-note.show { display: block; }
+      .info-list p { margin: 0 0 10px; line-height: 1.5; font-size: 14px; }
+      .info-foot { margin-top: 16px; font-size: 13px; color: #b8c3da; }
+      .info-foot a { color: #ffe27a; }
+      .opt-close { position: absolute; top: 14px; right: 14px; }
+      .opt-section .lang-row { justify-content: flex-start; }
+      .opt-section .lang-btn { font-size: 13px; padding: 6px 10px; opacity: .75; }
+      .opt-section .lang-btn.active { opacity: 1; }
+
+      /* ---------- Tela de #Tags (novo padrão) ---------- */
+      #graphMapModal { backdrop-filter: blur(3px); background: rgba(5,8,18,0.6) !important; }
+      #graphMapModal .graphmap-content.tg-window {
+        width: min(1000px, 94vw); height: min(640px, 88vh);
+        background: linear-gradient(160deg, var(--panel-a), var(--panel-b));
+        border-radius: 18px; font-family: "Segoe UI", system-ui, sans-serif; color: #e8ecf6;
+      }
+      .tg-head { display: flex; align-items: center; gap: 14px; padding: 18px 20px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .tg-head h2 { margin: 0; font-size: 20px; white-space: nowrap; }
+      .tg-summary { font-size: 12px; color: #b8c3da; white-space: nowrap; }
+      .tg-search { flex: 1; display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 8px 12px; min-width: 0; }
+      .tg-search input { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 14px; min-width: 0; }
+      .tg-search:focus-within { border-color: rgba(255,213,74,0.6); }
+      .tg-body { flex: 1; display: flex; min-height: 0; }
+      .tg-list { width: 250px; flex-shrink: 0; overflow-y: auto; padding: 14px 12px; border-right: 1px solid rgba(255,255,255,0.08); }
+      .tg-chip { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; margin-bottom: 4px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px; position: relative; transition: background-color .2s ease, color .2s ease; }
+      .tg-chip:hover { background: rgba(255,255,255,0.08); }
+      .tg-chip.active { background: #f2f5fa; color: #1b2a4a; }
+      .tg-chip.active::before { content: ""; position: absolute; left: -6px; top: 8px; bottom: 8px; width: 4px; border-radius: 3px; background: var(--gold); }
+      .tg-chip .tg-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .tg-chip .tg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
+      .tg-count { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 10px; background: rgba(255,213,74,0.18); color: #ffe27a; flex-shrink: 0; }
+      .tg-chip.active .tg-count { background: #1b2a4a; color: #ffd54a; }
+      .tg-results { flex: 1; overflow-y: auto; padding: 16px 20px; }
+      .tg-group { margin-bottom: 18px; }
+      .tg-group-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; cursor: pointer; width: fit-content; }
+      .tg-group-head .side-ico { width: 28px; height: 28px; font-size: 13px; }
+      .tg-group-head b { font-size: 15px; }
+      .tg-group-head:hover b { color: var(--gold); }
+      .tg-group-head small { color: #9aa3b8; }
+      .tg-occ { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; margin-bottom: 6px; border-radius: 12px; background: rgba(0,0,0,0.18); border: 1px solid rgba(255,255,255,0.06); cursor: pointer; transition: border-color .2s ease, background-color .2s ease, transform .15s ease; }
+      .tg-occ:hover { border-color: rgba(255,213,74,0.5); background: rgba(255,213,74,0.06); transform: translateX(3px); }
+      .tg-line { font-family: Consolas, monospace; font-size: 11px; color: #9aa3b8; background: rgba(255,255,255,0.06); padding: 2px 7px; border-radius: 6px; flex-shrink: 0; margin-top: 1px; }
+      .tg-excerpt { font-size: 14px; line-height: 1.45; color: #dfe5f2; word-break: break-word; }
+      .tg-excerpt mark { background: rgba(255,213,74,0.2); color: #ffe27a; border-radius: 4px; padding: 0 3px; font-weight: 700; }
+      .tg-go { margin-left: auto; color: #6f7890; flex-shrink: 0; transition: color .2s ease; }
+      .tg-occ:hover .tg-go { color: var(--gold); }
+      .tg-empty { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #b8c3da; gap: 10px; padding: 20px; }
+      .tg-empty .big { font-size: 46px; }
+      .tg-empty code { background: rgba(255,213,74,0.15); color: #ffe27a; padding: 2px 8px; border-radius: 6px; }
+
+      /* ---------- Barra flutuante ---------- */
+      .fmt-toolbar { position: fixed; z-index: 10200; display: none; align-items: center; gap: 2px; background: #161c2e; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 4px; box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,213,74,0.08); animation: fmtIn .14s ease; }
+      .fmt-toolbar.show { display: flex; }
+      @keyframes fmtIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+      .fmt-toolbar button { width: 32px; height: 30px; border: none; border-radius: 7px; background: transparent; color: #e8ecf6; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; transition: background-color .15s ease, color .15s ease; }
+      .fmt-toolbar button:hover { background: rgba(255,255,255,0.1); color: var(--gold); }
+      .fmt-toolbar button.on { color: var(--gold); background: rgba(255,213,74,0.12); }
+      .fmt-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.15); margin: 0 3px; }
+      .emoji-panel { position: fixed !important; top: auto; right: auto; z-index: 10210 !important; flex-wrap: wrap; width: 300px; max-height: 220px; overflow-y: auto; background-color: #161c2e !important; border-radius: 10px !important; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+      .emoji-panel span { width: 26px; text-align: center; border-radius: 6px; }
+      .emoji-panel span:hover { background: rgba(255,255,255,0.1); }
+
+      /* ---------- Toast ---------- */
+      .toast-area { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 30000; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+      .toast { background: #161c2e; color: #fff; border: 1px solid rgba(255,213,74,0.4); border-radius: 10px; padding: 10px 16px; font-size: 13px; font-family: "Segoe UI", system-ui, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,0.5); max-width: 80vw; animation: fmtIn .2s ease; }
+
+      @media (max-width: 680px) {
+        .opt-window { flex-direction: column; height: 92vh; }
+        .opt-nav { width: auto; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 14px; display: flex; gap: 4px; overflow-x: auto; }
+        .opt-nav h2 { display: none; }
+        .opt-nav .side-item { white-space: nowrap; font-size: 13px; padding: 6px 8px; }
+        .opt-nav .side-item .side-ico { width: 26px; height: 26px; }
+        .opt-body { padding: 16px; }
+        .title { font-size: 22px; }
+        .tg-head { flex-wrap: wrap; }
+        .tg-body { flex-direction: column; }
+        .tg-list { width: auto; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; gap: 6px; overflow-x: auto; padding: 10px; }
+        .tg-chip { white-space: nowrap; margin: 0; }
+        .tg-chip.active::before { display: none; }
+        .tab-button { font-size: 14px; min-width: 90px; padding: 7px 12px; }
+      }
     </style>
   </head>
   <body>
@@ -931,28 +1268,197 @@
 
       <div class="title">Monolith+</div>
 
-      <div class="actions">
-        <button onclick="formatText('bold')"><i class="fas fa-bold"></i></button> <!-- <- Aqui altera para o ícone "B" -->
-        <button onclick="formatText('italic')"><i class="fas fa-italic"></i></button> <!-- <- Aqui altera para o ícone "I" -->
-        <button onclick="formatText('underline')"><u>U</u></button> <!-- <- Aqui altera para o ícone "U" -->
-        <button onclick="formatText('strikeThrough')"><i class="fas fa-strikethrough"></i></button>
-        <button onclick="toggleMark()"><i class="fas fa-highlighter"></i></button>
-        <button onclick="insertCheckbox()"><i class="fas fa-check-square"></i></button>
-        <button onclick="toggleEmojiPanel()" title="Emojis">🙂</button>
-        <button id="graphMapBtn" title="#Tags">🏷️</button>
-        <button id="soundToggleBtn" onclick="toggleSound()" title="Sound On/Off">🔔</button>
-        <div class="dropdown-wrapper">
-          <button class="exportBtn" id="exportBtn" data-dropdown-target="exportOptions" title="Save Options">💾</button> <div id="exportOptions" class="dropdown hidden">
-            <button onclick="exportAs('txt')">.txt</button>
-            <button onclick="exportAs('doc')">.doc</button>
-            <button onclick="exportAs('pdf')">.pdf</button>
-            <button onclick="exportAs('html')">.html</button>
+      <button id="menuToggleBtn" class="menu-toggle-btn" data-i18n-title="openMenu" title="Menu"><i class="fas fa-bars"></i></button>
+    </header>
+
+    <button id="openTaskCardsBtn" class="task-floating-btn" title="Cards">📝</button>
+
+    <!-- ================= Menu lateral ================= -->
+    <div id="sideOverlay" class="side-overlay"></div>
+    <aside id="sideMenu" class="side-menu" aria-hidden="true">
+      <div class="side-menu-head">
+        <button class="side-close" id="sideCloseBtn" data-i18n-title="close" title="Fechar">✕</button>
+      </div>
+      <div class="side-scroll">
+        <div class="side-card">
+          <div class="side-label" data-i18n="statusLabel">Seu progresso</div>
+          <div class="side-status-top">
+            <div class="side-avatar" id="msAvatar">🥚</div>
+            <div>
+              <div class="side-status-name"><span data-i18n="level">Nível</span> <span id="msLevel">0</span><small id="msStage"></small></div>
+              <div class="side-status-sub" id="msStorage">💾</div>
+            </div>
+          </div>
+          <div class="stage-path" id="msStagePath"></div>
+          <div class="stage-next" id="msStageNext"></div>
+          <div class="lvl-bar"><div class="lvl-fill" id="msLvlFill"></div><div class="lvl-text" id="msLvlText">0 / 10</div></div>
+          <div class="side-mini-row">
+            <div class="side-mini">✍️ <span id="msToday">0</span> <small data-i18n="wordsToday">palavras hoje</small></div>
           </div>
         </div>
-        <button onclick="toggleInfo()" title="Informations">ℹ️</button>
-        <button id="openTaskCardsBtn" class="task-floating-btn" title="Cards">📝</button>
+
+        <div class="side-label" data-i18n="navSection">Ferramentas</div>
+        <ul class="side-nav">
+          <li class="side-item" id="miCards"><span class="side-ico">📝</span><span data-i18n="cards">Cards</span></li>
+          <li class="side-item" id="graphMapBtn"><span class="side-ico">🏷️</span><span>#Tags</span></li>
+          <li class="side-item" id="miImport"><span class="side-ico">📥</span><span data-i18n="import">Importar</span></li>
+          <li class="side-item" id="miExport"><span class="side-ico">💾</span><span data-i18n="export">Exportar</span><span class="side-right" id="miExportArrow">▾</span></li>
+          <ul class="side-sub" id="miExportSub">
+            <li data-export="txt">.txt</li>
+            <li data-export="doc">.doc</li>
+            <li data-export="pdf">.pdf</li>
+            <li data-export="html">.html</li>
+            <li data-export="backup" data-i18n="backupJson">Backup completo (.json)</li>
+          </ul>
+          <li class="side-item" id="miSound"><span class="side-ico" id="miSoundIco">🔔</span><span data-i18n="sound">Som</span><span class="switch on" id="miSoundSwitch"></span></li>
+          <li class="side-item" id="miOptions"><span class="side-ico">⚙️</span><span data-i18n="options">Opções</span></li>
+        </ul>
+
+        <div class="side-label" data-i18n="activity">Atividade</div>
+        <div class="wc-card">
+          <div class="wc-head">
+            <div class="wc-title"><span class="side-ico">⚡</span><span data-i18n="last15">Últimos 15 dias</span></div>
+            <select id="wcScope" class="wc-select"></select>
+          </div>
+          <div class="wc-stats">
+            <div>
+              <div class="wc-big"><span id="wcTodayBig">0</span><small data-i18n="words">palavras</small></div>
+              <div class="wc-delta eq" id="wcDelta">—</div>
+            </div>
+            <div class="wc-side">
+              <div><span data-i18n="total15">Total</span>: <b id="wcTotal">0</b></div>
+              <div><span data-i18n="avg">Média/dia</span>: <b id="wcAvg">0</b></div>
+            </div>
+          </div>
+          <div class="wc-chart" id="wcChart"></div>
+          <div class="wc-caption" id="wcCaption"></div>
+        </div>
+
+        <div class="lang-row" id="langRowMenu"></div>
       </div>
-    </header>
+    </aside>
+
+    <!-- ================= Tela de Opções ================= -->
+    <div id="optModal" class="opt-modal" aria-hidden="true">
+      <div class="opt-window" role="dialog" aria-modal="true">
+        <button class="side-close opt-close" id="optCloseBtn" data-i18n-title="close" title="Fechar">✕</button>
+        <nav class="opt-nav">
+          <h2>⚙️ <span data-i18n="options">Opções</span></h2>
+          <div class="side-item active" data-sec="secStorage"><span class="side-ico">📁</span><span data-i18n="secStorage">Armazenamento</span></div>
+          <div class="side-item" data-sec="secAppearance"><span class="side-ico">🎨</span><span data-i18n="secAppearance">Aparência</span></div>
+          <div class="side-item" data-sec="secGeneral"><span class="side-ico">🌎</span><span data-i18n="secGeneral">Geral</span></div>
+          <div class="side-item" data-sec="secInfo"><span class="side-ico">ℹ️</span><span data-i18n="secInfo">Informações</span></div>
+        </nav>
+        <div class="opt-body">
+          <section class="opt-section active" id="secStorage">
+            <h3 data-i18n="secStorage">Armazenamento</h3>
+            <div class="opt-group">
+              <div class="opt-group-title" data-i18n="folder">Pasta de salvamento</div>
+              <div class="opt-desc" id="optFolderDesc"></div>
+              <div class="folder-pill" id="optFolderName" style="display:none"></div>
+              <div class="opt-btns" id="optFolderBtns">
+                <button class="opt-btn gold" id="optChooseFolder" data-i18n="chooseFolder">Escolher pasta</button>
+                <button class="opt-btn" id="optReconnect" data-i18n="reconnect" style="display:none">Reconectar</button>
+                <button class="opt-btn" id="optSaveNow" data-i18n="saveNow">Salvar agora</button>
+                <button class="opt-btn danger-lite" id="optDisconnect" data-i18n="disconnect">Desconectar</button>
+              </div>
+            </div>
+            <div class="opt-group">
+              <div class="opt-row">
+                <div>
+                  <div class="opt-group-title" data-i18n="autosave">Salvamento automático</div>
+                  <div class="opt-desc" style="margin:0" data-i18n="autosaveDesc">Salva na pasta 2 s após parar de digitar.</div>
+                </div>
+                <span class="switch on" id="optAutosave" style="cursor:pointer"></span>
+              </div>
+            </div>
+            <div class="opt-group">
+              <div class="opt-group-title" data-i18n="importExport">Importar / Exportar</div>
+              <div class="opt-desc" data-i18n="importDesc">Importa .txt, .md, .html (nova aba) ou backup .json.</div>
+              <div class="opt-btns">
+                <button class="opt-btn" id="optImport">📥 <span data-i18n="import">Importar</span></button>
+                <button class="opt-btn" id="optBackup">💾 <span data-i18n="backupJson">Backup completo (.json)</span></button>
+              </div>
+            </div>
+          </section>
+
+          <section class="opt-section" id="secAppearance">
+            <h3 data-i18n="secAppearance">Aparência</h3>
+            <div class="opt-group">
+              <div class="opt-group-title" data-i18n="background">Fundo</div>
+              <div class="opt-desc" data-i18n="bgDesc">Vale para todas as abas.</div>
+              <div class="tile-grid" id="bgTiles">
+                <div class="tile" data-bg="plain"><div class="tile-prev"></div><div class="tile-label" data-i18n="bgPlain">Liso</div></div>
+                <div class="tile" data-bg="grid"><div class="tile-prev bg-grid"></div><div class="tile-label" data-i18n="bgGrid">Quadriculado</div></div>
+                <div class="tile" data-bg="dots"><div class="tile-prev bg-dots"></div><div class="tile-label" data-i18n="bgDots">Pontilhado</div></div>
+                <div class="tile" data-bg="lines"><div class="tile-prev bg-lines"></div><div class="tile-label" data-i18n="bgLines">Linhas</div></div>
+                <div class="tile" data-bg="code"><div class="tile-prev bg-code"><span style="color:#ffd700">{</span> <span style="color:#4fc1ff">(</span><span style="color:#ce9178">"</span>a<span style="color:#ce9178">"</span><span style="color:#4fc1ff">)</span><br><span style="color:#da70d6">[</span><span style="color:#569cd6">&lt;</span>b<span style="color:#569cd6">&gt;</span><span style="color:#da70d6">]</span> <span style="color:#ffd700">}</span></div><div class="tile-label" data-i18n="bgCode">Código</div></div>
+              </div>
+            </div>
+            <div class="opt-group">
+              <div class="opt-group-title" data-i18n="font">Fonte do editor</div>
+              <div class="tile-grid" id="fontTiles">
+                <div class="tile" data-font="default"><div class="tile-font" style="font-family:Consolas,monospace">Aa 123</div><div class="tile-label" data-i18n="fontDefault">Padrão</div></div>
+                <div class="tile" data-font="cursive"><div class="tile-font" style="font-family:'Caveat',cursive;font-size:28px">Aa 123</div><div class="tile-label" data-i18n="fontCursive">Cursiva</div></div>
+                <div class="tile" data-font="noto"><div class="tile-font" style="font-family:'Noto Sans',sans-serif">Aa 123</div><div class="tile-label">Noto Sans</div></div>
+              </div>
+              <div class="net-note" id="fontNetNote" data-i18n="fontNeedsNet">Fontes extras precisam de internet.</div>
+            </div>
+            <div class="opt-group">
+              <div class="opt-group-title" data-i18n="fontSize">Tamanho da fonte</div>
+              <div class="range-row">
+                <span style="font-size:12px">A</span>
+                <input type="range" id="optFontSize" min="12" max="26" step="1" value="16">
+                <span style="font-size:20px">A</span>
+                <span class="range-val" id="optFontSizeVal">16px</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="opt-section" id="secGeneral">
+            <h3 data-i18n="secGeneral">Geral</h3>
+            <div class="opt-group">
+              <div class="opt-row">
+                <div>
+                  <div class="opt-group-title" data-i18n="sound">Som</div>
+                  <div class="opt-desc" style="margin:0" data-i18n="soundDesc">Som ao avançar o contador de progresso.</div>
+                </div>
+                <span class="switch on" id="optSound" style="cursor:pointer"></span>
+              </div>
+            </div>
+            <div class="opt-group">
+              <div class="opt-group-title" data-i18n="language">Idioma</div>
+              <div class="lang-row" id="langRowOpt"></div>
+            </div>
+          </section>
+
+          <section class="opt-section" id="secInfo">
+            <h3>Monolith+</h3>
+            <div class="info-list" id="infoList"></div>
+            <div class="info-foot">
+              <i><span data-i18n="developedBy">Desenvolvido por</span> <b>Renan Costa</b><br><a href="https://x.com/MonolithPlus" target="_blank">@MonolithPlus</a></i><br><br>
+              <small>📜 <span data-i18n="rights">Todos os direitos reservados</span></small><br>
+              <small>⚙️ <span data-i18n="version">Versão</span> 1.5</small>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= Barra flutuante de formatação ================= -->
+    <div id="fmtToolbar" class="fmt-toolbar">
+      <button data-cmd="bold" data-i18n-title="bold" title="Negrito"><i class="fas fa-bold"></i></button>
+      <button data-cmd="italic" data-i18n-title="italic" title="Itálico"><i class="fas fa-italic"></i></button>
+      <button data-cmd="underline" data-i18n-title="underline" title="Sublinhado"><i class="fas fa-underline"></i></button>
+      <button data-cmd="strikeThrough" data-i18n-title="strike" title="Riscado"><i class="fas fa-strikethrough"></i></button>
+      <button data-cmd="mark" data-i18n-title="highlight" title="Marca-texto"><i class="fas fa-highlighter"></i></button>
+      <span class="fmt-sep"></span>
+      <button data-cmd="checkbox" data-i18n-title="checkbox" title="Checkbox"><i class="fas fa-check-square"></i></button>
+      <button data-cmd="emoji" data-i18n-title="emoji" title="Emoji">🙂</button>
+    </div>
+
+    <input type="file" id="importFileInput" accept=".txt,.md,.html,.htm,.json" multiple style="display:none">
+    <div class="toast-area" id="toastArea"></div>
 
     <div id="tabList" class="tabs-container">
       <div class="tabs-wrapper" id="tabsWrapper"></div>
@@ -1003,16 +1509,310 @@
     <div class="editor-container" id="editor"></div>
 
     <div id="graphMapModal" class="graphmap-hidden" aria-hidden="true">
-      <div class="graphmap-content">
-        <button id="closeGraphMapBtn" class="graphmap-close">✕</button>
-        <div class="graphmap-header" style="padding:14px; background:#0f1a33; color:#fff; font-weight:700;">🏷️#Tags</div>
-        <div id="graphMapCy" class="graphmap-cy"></div>
+      <div class="graphmap-content tg-window">
+        <div class="tg-head">
+          <h2>🏷️ #Tags</h2>
+          <span class="tg-summary" id="tgSummary"></span>
+          <label class="tg-search"><span>🔎</span><input type="text" id="tgSearch" data-i18n-ph="tagsSearch" placeholder="Buscar"></label>
+          <button id="closeGraphMapBtn" class="side-close" data-i18n-title="close" title="Fechar">✕</button>
+        </div>
+        <div class="tg-body">
+          <div class="tg-list" id="tgList"></div>
+          <div class="tg-results" id="tgResults"></div>
+        </div>
       </div>
     </div>
-
     <div id="graph-container" style="padding: 20px; max-height: 200px; overflow: auto;"></div>
 
     <script>
+
+      /* ===================== i18n (PT / EN / ES / FR / DE / ZH) ===================== */
+      const I18N = {
+        pt: {
+          openMenu:"Abrir menu", close:"Fechar", statusLabel:"Seu progresso", level:"Nível", toNext:"palavras para o próximo nível", wordsToday:"palavras hoje",
+          stages:["Ovo","Filhote","Broto","Muda","Árvore","Florada","Frutos","Lenda"], nextStage:"Próxima evolução: {e} no nível {n}", maxStage:"Evolução máxima alcançada! 👑",
+          navSection:"Ferramentas", cards:"Cards", import:"Importar", export:"Exportar", backupJson:"Backup completo (.json)", sound:"Som",
+          options:"Opções", activity:"Atividade", last15:"Últimos 15 dias", words:"palavras", total15:"Total", avg:"Média/dia", global:"Global (todas)",
+          vsYesterday:"vs ontem", sameAsYesterday:"igual a ontem", dayWords:"{n} palavras em {d}",
+          storBrowser:"Somente navegador", storReconnect:"Clique para reconectar a pasta", saved:"Salvo", pending:"Aguardando…",
+          secStorage:"Armazenamento", secAppearance:"Aparência", secGeneral:"Geral", secInfo:"Informações",
+          folder:"Pasta de salvamento", chooseFolder:"Escolher pasta", reconnect:"Reconectar", saveNow:"Salvar agora", disconnect:"Desconectar",
+          noFolder:"Nenhuma pasta selecionada — os dados ficam apenas no cache do navegador.",
+          folderOk:"Os dados são salvos no arquivo monolith-save.json desta pasta. O cache do navegador continua como backup.",
+          folderNeedsPerm:"Por segurança, o navegador pede permissão novamente ao reabrir o site. Clique em Reconectar.",
+          fsUnsupported:"Este navegador não permite escolher uma pasta (use Chrome ou Edge). Use Importar e Backup para salvar arquivos.",
+          autosave:"Salvamento automático", autosaveDesc:"Salva na pasta 2 segundos após parar de digitar.",
+          importExport:"Importar / Exportar", importDesc:"Importa .txt, .md ou .html (cada arquivo vira uma nova aba) ou restaura um backup .json.",
+          background:"Fundo", bgDesc:"Vale para todas as abas.", bgPlain:"Liso", bgGrid:"Quadriculado", bgDots:"Pontilhado", bgLines:"Linhas", bgCode:"Código",
+          font:"Fonte do editor", fontDefault:"Padrão (Consolas)", fontCursive:"Cursiva (Caveat)", fontSize:"Tamanho da fonte",
+          fontNeedsNet:"Sem internet: as fontes Cursiva e Noto Sans só ficam disponíveis com conexão.",
+          fontOffline:"Sem internet: usando a fonte padrão. As outras fontes só estão disponíveis com internet.",
+          soundDesc:"Som ao subir de nível.", language:"Idioma",
+          developedBy:"Desenvolvido por", rights:"Todos os direitos reservados", version:"Versão",
+          bold:"Negrito", italic:"Itálico", underline:"Sublinhado", strike:"Riscado", highlight:"Marca-texto", checkbox:"Checkbox", emoji:"Emoji",
+          newTab:"Nova aba", closeTab:"Fechar aba", renameHint:"Clique duplo para renomear",
+          folderConnected:"Pasta conectada", loadedFromFolder:"A versão da pasta era mais recente e foi carregada.", savedToFolder:"Salvo na pasta",
+          imported:"Arquivo importado como nova aba", confirmRestore:"Restaurar este backup? Abas, cards e configurações atuais serão substituídos.",
+          restored:"Backup restaurado", importError:"Não foi possível importar o arquivo", saveError:"Erro ao salvar na pasta", permDenied:"Permissão negada para a pasta",
+          cardsNew:"Novo", cardTitle:"Título", cardDesc:"Descrição (opcional)", finish:"Concluído", saveCard:"Salvar card", cancel:"Cancelar",
+          exportCards:"Exportar (.json)", clearAll:"Limpar tudo", noCards:"Nenhum card ainda.<br>Clique em \"Novo\" para criar.", created:"Criado:", deadline:"Prazo:",
+          removeAll:"Remover todos os cards?", untitled:"Sem título", edit:"Editar", del:"Excluir",
+          tagsSearch:"Buscar tag ou texto…", allTags:"Todas", tagsSummary:"{t} tags · {o} ocorrências", tagsEmpty:"Nenhuma tag ainda",
+          tagsEmptyHint:"Escreva uma palavra começando com <code>#</code> (ex.: <code>#ideia</code>) em qualquer aba e ela aparecerá aqui.",
+          noMatch:"Nenhum resultado para a busca.", openTab:"Abrir aba", lineAbbr:"L",
+          info:[
+            "🌱 O contador de progresso sobe um nível a cada <b>10 palavras</b> digitadas. O ícone evolui: 🥚 → 🐣 → 🌱 → 🌿 → 🌳 → 🌸 → 🍎 → 👑.",
+            "🧮 Para fazer <b>operações matemáticas</b>, comece a linha com <b>'='</b> e escreva a expressão. Pressione <b>Enter</b> para ver o resultado.",
+            "📊 Para criar um <b>gráfico de equação</b>, comece a linha com <b>'@'</b> e escreva a expressão com x (ex.: @x^2 + 1). Pressione <b>Enter</b>.",
+            "🏷️ Para <b>#marcar</b> algo importante, comece a palavra com <b>'#'</b>. Veja todas as tags em <b>#Tags</b> no menu lateral.",
+            "✨ Clique em uma linha ou selecione um texto para ver a <b>barra de formatação</b> (negrito, itálico, sublinhado, riscado, marca-texto, checkbox e emoji).",
+            "📑 <b>Abas:</b> um clique seleciona, clique duplo renomeia (Enter salva, Esc cancela). Arraste para reordenar.",
+            "💻 No fundo <b>Código</b>, os caracteres { } [ ] ( ) &lt; &gt; \" ' ganham cores como em um editor de programação.",
+            "📝 Crie <b>cards</b> pelo botão no canto inferior direito ou pelo menu.",
+            "🖼️ <b>Arraste e solte</b> imagens em uma linha para adicioná-las ao texto.",
+            "📁 Em <b>Opções › Armazenamento</b> escolha uma pasta do computador para salvar tudo automaticamente. Sem pasta, o texto fica salvo no navegador.",
+            "📈 O gráfico de <b>Atividade</b> mostra as palavras acrescentadas por dia, no total ou por aba."
+          ]
+        },
+        en: {
+          openMenu:"Open menu", close:"Close", statusLabel:"Your progress", level:"Level", toNext:"words to next level", wordsToday:"words today",
+          stages:["Egg","Hatchling","Sprout","Seedling","Tree","Blossom","Fruit","Legend"], nextStage:"Next evolution: {e} at level {n}", maxStage:"Maximum evolution reached! 👑",
+          navSection:"Tools", cards:"Cards", import:"Import", export:"Export", backupJson:"Full backup (.json)", sound:"Sound",
+          options:"Options", activity:"Activity", last15:"Last 15 days", words:"words", total15:"Total", avg:"Avg/day", global:"Global (all)",
+          vsYesterday:"vs yesterday", sameAsYesterday:"same as yesterday", dayWords:"{n} words on {d}",
+          storBrowser:"Browser only", storReconnect:"Click to reconnect the folder", saved:"Saved", pending:"Pending…",
+          secStorage:"Storage", secAppearance:"Appearance", secGeneral:"General", secInfo:"Information",
+          folder:"Save folder", chooseFolder:"Choose folder", reconnect:"Reconnect", saveNow:"Save now", disconnect:"Disconnect",
+          noFolder:"No folder selected — data is kept only in the browser cache.",
+          folderOk:"Data is saved to monolith-save.json in this folder. The browser cache remains as a backup.",
+          folderNeedsPerm:"For security, the browser asks for permission again when the site is reopened. Click Reconnect.",
+          fsUnsupported:"This browser can't pick a folder (use Chrome or Edge). Use Import and Backup to save files.",
+          autosave:"Auto save", autosaveDesc:"Saves to the folder 2 seconds after you stop typing.",
+          importExport:"Import / Export", importDesc:"Imports .txt, .md or .html (each file becomes a new tab) or restores a .json backup.",
+          background:"Background", bgDesc:"Applies to all tabs.", bgPlain:"Plain", bgGrid:"Grid", bgDots:"Dotted", bgLines:"Lined", bgCode:"Code",
+          font:"Editor font", fontDefault:"Default (Consolas)", fontCursive:"Cursive (Caveat)", fontSize:"Font size",
+          fontNeedsNet:"Offline: Cursive and Noto Sans fonts are only available with an internet connection.",
+          fontOffline:"Offline: using the default font. Other fonts are only available with internet.",
+          soundDesc:"Sound when you level up.", language:"Language",
+          developedBy:"Developed by", rights:"All rights reserved", version:"Version",
+          bold:"Bold", italic:"Italic", underline:"Underline", strike:"Strikethrough", highlight:"Highlight", checkbox:"Checkbox", emoji:"Emoji",
+          newTab:"New tab", closeTab:"Close tab", renameHint:"Double-click to rename",
+          folderConnected:"Folder connected", loadedFromFolder:"The folder version was newer and has been loaded.", savedToFolder:"Saved to folder",
+          imported:"File imported as a new tab", confirmRestore:"Restore this backup? Current tabs, cards and settings will be replaced.",
+          restored:"Backup restored", importError:"Could not import the file", saveError:"Error saving to folder", permDenied:"Folder permission denied",
+          cardsNew:"New", cardTitle:"Title", cardDesc:"Description (optional)", finish:"Done", saveCard:"Save card", cancel:"Cancel",
+          exportCards:"Export (.json)", clearAll:"Clear all", noCards:"No cards yet.<br>Click \"New\" to create one.", created:"Created:", deadline:"Deadline:",
+          removeAll:"Remove all cards?", untitled:"Untitled", edit:"Edit", del:"Delete",
+          tagsSearch:"Search tag or text…", allTags:"All", tagsSummary:"{t} tags · {o} occurrences", tagsEmpty:"No tags yet",
+          tagsEmptyHint:"Write a word starting with <code>#</code> (e.g. <code>#idea</code>) in any tab and it will show up here.",
+          noMatch:"No results for this search.", openTab:"Open tab", lineAbbr:"L",
+          info:[
+            "🌱 The progress counter goes up one level every <b>10 words</b> typed. The icon evolves: 🥚 → 🐣 → 🌱 → 🌿 → 🌳 → 🌸 → 🍎 → 👑.",
+            "🧮 For <b>math operations</b>, start the line with <b>'='</b> and write the expression. Press <b>Enter</b> to see the result.",
+            "📊 To create an <b>equation graph</b>, start the line with <b>'@'</b> and write an expression with x (e.g. @x^2 + 1). Press <b>Enter</b>.",
+            "🏷️ To <b>#tag</b> something important, start the word with <b>'#'</b>. See all tags in <b>#Tags</b> in the side menu.",
+            "✨ Click a line or select text to show the <b>formatting bar</b> (bold, italic, underline, strikethrough, highlight, checkbox and emoji).",
+            "📑 <b>Tabs:</b> click selects, double-click renames (Enter saves, Esc cancels). Drag to reorder.",
+            "💻 With the <b>Code</b> background, the characters { } [ ] ( ) &lt; &gt; \" ' are colored like in a programming editor.",
+            "📝 Create <b>cards</b> with the bottom-right button or from the menu.",
+            "🖼️ <b>Drag and drop</b> images onto a line to add them to the text.",
+            "📁 In <b>Options › Storage</b> pick a computer folder to save everything automatically. Without a folder, text is saved in the browser.",
+            "📈 The <b>Activity</b> chart shows words added per day, overall or per tab."
+          ]
+        },
+        es: {
+          openMenu:"Abrir menú", close:"Cerrar", statusLabel:"Tu progreso", level:"Nivel", toNext:"palabras para el siguiente nivel", wordsToday:"palabras hoy",
+          stages:["Huevo","Polluelo","Brote","Plántula","Árbol","Floración","Frutos","Leyenda"], nextStage:"Próxima evolución: {e} en el nivel {n}", maxStage:"¡Evolución máxima alcanzada! 👑",
+          navSection:"Herramientas", cards:"Tarjetas", import:"Importar", export:"Exportar", backupJson:"Copia completa (.json)", sound:"Sonido",
+          options:"Opciones", activity:"Actividad", last15:"Últimos 15 días", words:"palabras", total15:"Total", avg:"Media/día", global:"Global (todas)",
+          vsYesterday:"vs ayer", sameAsYesterday:"igual que ayer", dayWords:"{n} palabras el {d}",
+          storBrowser:"Solo navegador", storReconnect:"Haz clic para reconectar la carpeta", saved:"Guardado", pending:"Pendiente…",
+          secStorage:"Almacenamiento", secAppearance:"Apariencia", secGeneral:"General", secInfo:"Información",
+          folder:"Carpeta de guardado", chooseFolder:"Elegir carpeta", reconnect:"Reconectar", saveNow:"Guardar ahora", disconnect:"Desconectar",
+          noFolder:"Ninguna carpeta seleccionada: los datos se guardan solo en la caché del navegador.",
+          folderOk:"Los datos se guardan en monolith-save.json en esta carpeta. La caché del navegador sigue como respaldo.",
+          folderNeedsPerm:"Por seguridad, el navegador vuelve a pedir permiso al reabrir el sitio. Haz clic en Reconectar.",
+          fsUnsupported:"Este navegador no permite elegir una carpeta (usa Chrome o Edge). Usa Importar y Copia para guardar archivos.",
+          autosave:"Guardado automático", autosaveDesc:"Guarda en la carpeta 2 segundos después de dejar de escribir.",
+          importExport:"Importar / Exportar", importDesc:"Importa .txt, .md o .html (cada archivo se convierte en una pestaña) o restaura una copia .json.",
+          background:"Fondo", bgDesc:"Se aplica a todas las pestañas.", bgPlain:"Liso", bgGrid:"Cuadriculado", bgDots:"Punteado", bgLines:"Rayado", bgCode:"Código",
+          font:"Fuente del editor", fontDefault:"Predeterminada (Consolas)", fontCursive:"Cursiva (Caveat)", fontSize:"Tamaño de fuente",
+          fontNeedsNet:"Sin internet: las fuentes Cursiva y Noto Sans solo están disponibles con conexión.",
+          fontOffline:"Sin internet: usando la fuente predeterminada. Las demás fuentes solo están disponibles con internet.",
+          soundDesc:"Sonido al subir de nivel.", language:"Idioma",
+          developedBy:"Desarrollado por", rights:"Todos los derechos reservados", version:"Versión",
+          bold:"Negrita", italic:"Cursiva", underline:"Subrayado", strike:"Tachado", highlight:"Resaltar", checkbox:"Casilla", emoji:"Emoji",
+          newTab:"Nueva pestaña", closeTab:"Cerrar pestaña", renameHint:"Doble clic para renombrar",
+          folderConnected:"Carpeta conectada", loadedFromFolder:"La versión de la carpeta era más reciente y se ha cargado.", savedToFolder:"Guardado en la carpeta",
+          imported:"Archivo importado como nueva pestaña", confirmRestore:"¿Restaurar esta copia? Se reemplazarán las pestañas, tarjetas y ajustes actuales.",
+          restored:"Copia restaurada", importError:"No se pudo importar el archivo", saveError:"Error al guardar en la carpeta", permDenied:"Permiso denegado para la carpeta",
+          cardsNew:"Nueva", cardTitle:"Título", cardDesc:"Descripción (opcional)", finish:"Hecho", saveCard:"Guardar tarjeta", cancel:"Cancelar",
+          exportCards:"Exportar (.json)", clearAll:"Borrar todo", noCards:"Aún no hay tarjetas.<br>Haz clic en \"Nueva\" para crear una.", created:"Creada:", deadline:"Plazo:",
+          removeAll:"¿Eliminar todas las tarjetas?", untitled:"Sin título", edit:"Editar", del:"Eliminar",
+          tagsSearch:"Buscar etiqueta o texto…", allTags:"Todas", tagsSummary:"{t} etiquetas · {o} apariciones", tagsEmpty:"Aún no hay etiquetas",
+          tagsEmptyHint:"Escribe una palabra que empiece con <code>#</code> (ej.: <code>#idea</code>) en cualquier pestaña y aparecerá aquí.",
+          noMatch:"No hay resultados para la búsqueda.", openTab:"Abrir pestaña", lineAbbr:"L",
+          info:[
+            "🌱 El contador de progreso sube un nivel cada <b>10 palabras</b> escritas. El icono evoluciona: 🥚 → 🐣 → 🌱 → 🌿 → 🌳 → 🌸 → 🍎 → 👑.",
+            "🧮 Para <b>operaciones matemáticas</b>, empieza la línea con <b>'='</b> y escribe la expresión. Pulsa <b>Enter</b> para ver el resultado.",
+            "📊 Para crear un <b>gráfico de ecuación</b>, empieza la línea con <b>'@'</b> y escribe una expresión con x (ej.: @x^2 + 1). Pulsa <b>Enter</b>.",
+            "🏷️ Para <b>#etiquetar</b> algo importante, empieza la palabra con <b>'#'</b>. Mira todas las etiquetas en <b>#Tags</b> del menú lateral.",
+            "✨ Haz clic en una línea o selecciona texto para ver la <b>barra de formato</b> (negrita, cursiva, subrayado, tachado, resaltado, casilla y emoji).",
+            "📑 <b>Pestañas:</b> un clic selecciona, doble clic renombra (Enter guarda, Esc cancela). Arrastra para reordenar.",
+            "💻 Con el fondo <b>Código</b>, los caracteres { } [ ] ( ) &lt; &gt; \" ' se colorean como en un editor de programación.",
+            "📝 Crea <b>tarjetas</b> con el botón de abajo a la derecha o desde el menú.",
+            "🖼️ <b>Arrastra y suelta</b> imágenes en una línea para añadirlas al texto.",
+            "📁 En <b>Opciones › Almacenamiento</b> elige una carpeta del ordenador para guardarlo todo automáticamente. Sin carpeta, el texto se guarda en el navegador.",
+            "📈 El gráfico de <b>Actividad</b> muestra las palabras añadidas por día, en total o por pestaña."
+          ]
+        },
+        fr: {
+          openMenu:"Ouvrir le menu", close:"Fermer", statusLabel:"Votre progression", level:"Niveau", toNext:"mots avant le niveau suivant", wordsToday:"mots aujourd'hui",
+          stages:["Œuf","Poussin","Pousse","Jeune plant","Arbre","Floraison","Fruits","Légende"], nextStage:"Prochaine évolution : {e} au niveau {n}", maxStage:"Évolution maximale atteinte ! 👑",
+          navSection:"Outils", cards:"Cartes", import:"Importer", export:"Exporter", backupJson:"Sauvegarde complète (.json)", sound:"Son",
+          options:"Options", activity:"Activité", last15:"15 derniers jours", words:"mots", total15:"Total", avg:"Moy./jour", global:"Global (tous)",
+          vsYesterday:"vs hier", sameAsYesterday:"comme hier", dayWords:"{n} mots le {d}",
+          storBrowser:"Navigateur uniquement", storReconnect:"Cliquez pour reconnecter le dossier", saved:"Enregistré", pending:"En attente…",
+          secStorage:"Stockage", secAppearance:"Apparence", secGeneral:"Général", secInfo:"Informations",
+          folder:"Dossier d'enregistrement", chooseFolder:"Choisir un dossier", reconnect:"Reconnecter", saveNow:"Enregistrer", disconnect:"Déconnecter",
+          noFolder:"Aucun dossier sélectionné — les données restent uniquement dans le cache du navigateur.",
+          folderOk:"Les données sont enregistrées dans monolith-save.json de ce dossier. Le cache du navigateur reste une sauvegarde.",
+          folderNeedsPerm:"Par sécurité, le navigateur redemande l'autorisation à la réouverture du site. Cliquez sur Reconnecter.",
+          fsUnsupported:"Ce navigateur ne permet pas de choisir un dossier (utilisez Chrome ou Edge). Utilisez Importer et Sauvegarde.",
+          autosave:"Enregistrement automatique", autosaveDesc:"Enregistre dans le dossier 2 secondes après l'arrêt de la saisie.",
+          importExport:"Importer / Exporter", importDesc:"Importe .txt, .md ou .html (chaque fichier devient un nouvel onglet) ou restaure une sauvegarde .json.",
+          background:"Fond", bgDesc:"S'applique à tous les onglets.", bgPlain:"Uni", bgGrid:"Quadrillé", bgDots:"Pointillé", bgLines:"Ligné", bgCode:"Code",
+          font:"Police de l'éditeur", fontDefault:"Par défaut (Consolas)", fontCursive:"Cursive (Caveat)", fontSize:"Taille de police",
+          fontNeedsNet:"Hors ligne : les polices Cursive et Noto Sans ne sont disponibles qu'avec Internet.",
+          fontOffline:"Hors ligne : police par défaut utilisée. Les autres polices ne sont disponibles qu'avec Internet.",
+          soundDesc:"Son lors du passage de niveau.", language:"Langue",
+          developedBy:"Développé par", rights:"Tous droits réservés", version:"Version",
+          bold:"Gras", italic:"Italique", underline:"Souligné", strike:"Barré", highlight:"Surligner", checkbox:"Case à cocher", emoji:"Emoji",
+          newTab:"Nouvel onglet", closeTab:"Fermer l'onglet", renameHint:"Double-clic pour renommer",
+          folderConnected:"Dossier connecté", loadedFromFolder:"La version du dossier était plus récente et a été chargée.", savedToFolder:"Enregistré dans le dossier",
+          imported:"Fichier importé dans un nouvel onglet", confirmRestore:"Restaurer cette sauvegarde ? Les onglets, cartes et réglages actuels seront remplacés.",
+          restored:"Sauvegarde restaurée", importError:"Impossible d'importer le fichier", saveError:"Erreur d'enregistrement dans le dossier", permDenied:"Autorisation refusée pour le dossier",
+          cardsNew:"Nouvelle", cardTitle:"Titre", cardDesc:"Description (facultative)", finish:"Terminé", saveCard:"Enregistrer", cancel:"Annuler",
+          exportCards:"Exporter (.json)", clearAll:"Tout effacer", noCards:"Aucune carte.<br>Cliquez sur \"Nouvelle\" pour en créer une.", created:"Créée :", deadline:"Échéance :",
+          removeAll:"Supprimer toutes les cartes ?", untitled:"Sans titre", edit:"Modifier", del:"Supprimer",
+          tagsSearch:"Rechercher un tag ou un texte…", allTags:"Tous", tagsSummary:"{t} tags · {o} occurrences", tagsEmpty:"Aucun tag pour l'instant",
+          tagsEmptyHint:"Écrivez un mot commençant par <code>#</code> (ex. : <code>#idée</code>) dans un onglet et il apparaîtra ici.",
+          noMatch:"Aucun résultat pour cette recherche.", openTab:"Ouvrir l'onglet", lineAbbr:"L",
+          info:[
+            "🌱 Le compteur de progression monte d'un niveau tous les <b>10 mots</b> saisis. L'icône évolue : 🥚 → 🐣 → 🌱 → 🌿 → 🌳 → 🌸 → 🍎 → 👑.",
+            "🧮 Pour des <b>calculs</b>, commencez la ligne par <b>'='</b> puis écrivez l'expression. Appuyez sur <b>Entrée</b> pour voir le résultat.",
+            "📊 Pour un <b>graphique d'équation</b>, commencez la ligne par <b>'@'</b> avec une expression en x (ex. : @x^2 + 1). Appuyez sur <b>Entrée</b>.",
+            "🏷️ Pour <b>#marquer</b> quelque chose d'important, commencez le mot par <b>'#'</b>. Retrouvez tous les tags dans <b>#Tags</b> du menu latéral.",
+            "✨ Cliquez sur une ligne ou sélectionnez du texte pour afficher la <b>barre de mise en forme</b> (gras, italique, souligné, barré, surlignage, case et emoji).",
+            "📑 <b>Onglets :</b> un clic sélectionne, un double-clic renomme (Entrée valide, Échap annule). Glissez pour réordonner.",
+            "💻 Avec le fond <b>Code</b>, les caractères { } [ ] ( ) &lt; &gt; \" ' sont colorés comme dans un éditeur de programmation.",
+            "📝 Créez des <b>cartes</b> avec le bouton en bas à droite ou depuis le menu.",
+            "🖼️ <b>Glissez-déposez</b> des images sur une ligne pour les ajouter au texte.",
+            "📁 Dans <b>Options › Stockage</b>, choisissez un dossier de l'ordinateur pour tout enregistrer automatiquement. Sans dossier, le texte reste dans le navigateur.",
+            "📈 Le graphique <b>Activité</b> affiche les mots ajoutés par jour, au total ou par onglet."
+          ]
+        },
+        de: {
+          openMenu:"Menü öffnen", close:"Schließen", statusLabel:"Dein Fortschritt", level:"Stufe", toNext:"Wörter bis zur nächsten Stufe", wordsToday:"Wörter heute",
+          stages:["Ei","Küken","Spross","Setzling","Baum","Blüte","Früchte","Legende"], nextStage:"Nächste Entwicklung: {e} auf Stufe {n}", maxStage:"Höchste Entwicklung erreicht! 👑",
+          navSection:"Werkzeuge", cards:"Karten", import:"Importieren", export:"Exportieren", backupJson:"Vollständiges Backup (.json)", sound:"Ton",
+          options:"Optionen", activity:"Aktivität", last15:"Letzte 15 Tage", words:"Wörter", total15:"Gesamt", avg:"Ø/Tag", global:"Global (alle)",
+          vsYesterday:"ggü. gestern", sameAsYesterday:"wie gestern", dayWords:"{n} Wörter am {d}",
+          storBrowser:"Nur Browser", storReconnect:"Klicken, um den Ordner neu zu verbinden", saved:"Gespeichert", pending:"Ausstehend…",
+          secStorage:"Speicher", secAppearance:"Darstellung", secGeneral:"Allgemein", secInfo:"Informationen",
+          folder:"Speicherordner", chooseFolder:"Ordner wählen", reconnect:"Neu verbinden", saveNow:"Jetzt speichern", disconnect:"Trennen",
+          noFolder:"Kein Ordner ausgewählt – Daten liegen nur im Browser-Cache.",
+          folderOk:"Die Daten werden in monolith-save.json in diesem Ordner gespeichert. Der Browser-Cache bleibt als Sicherung.",
+          folderNeedsPerm:"Aus Sicherheitsgründen fragt der Browser beim erneuten Öffnen wieder nach Erlaubnis. Klicke auf Neu verbinden.",
+          fsUnsupported:"Dieser Browser kann keinen Ordner wählen (Chrome oder Edge verwenden). Nutze Importieren und Backup.",
+          autosave:"Automatisch speichern", autosaveDesc:"Speichert 2 Sekunden nach dem Tippen im Ordner.",
+          importExport:"Importieren / Exportieren", importDesc:"Importiert .txt, .md oder .html (jede Datei wird ein neuer Tab) oder stellt ein .json-Backup wieder her.",
+          background:"Hintergrund", bgDesc:"Gilt für alle Tabs.", bgPlain:"Einfarbig", bgGrid:"Kariert", bgDots:"Gepunktet", bgLines:"Liniert", bgCode:"Code",
+          font:"Editor-Schrift", fontDefault:"Standard (Consolas)", fontCursive:"Handschrift (Caveat)", fontSize:"Schriftgröße",
+          fontNeedsNet:"Offline: Handschrift und Noto Sans sind nur mit Internet verfügbar.",
+          fontOffline:"Offline: Standardschrift wird verwendet. Andere Schriften sind nur mit Internet verfügbar.",
+          soundDesc:"Ton beim Stufenaufstieg.", language:"Sprache",
+          developedBy:"Entwickelt von", rights:"Alle Rechte vorbehalten", version:"Version",
+          bold:"Fett", italic:"Kursiv", underline:"Unterstrichen", strike:"Durchgestrichen", highlight:"Markieren", checkbox:"Kontrollkästchen", emoji:"Emoji",
+          newTab:"Neuer Tab", closeTab:"Tab schließen", renameHint:"Doppelklick zum Umbenennen",
+          folderConnected:"Ordner verbunden", loadedFromFolder:"Die Ordnerversion war neuer und wurde geladen.", savedToFolder:"Im Ordner gespeichert",
+          imported:"Datei als neuer Tab importiert", confirmRestore:"Dieses Backup wiederherstellen? Aktuelle Tabs, Karten und Einstellungen werden ersetzt.",
+          restored:"Backup wiederhergestellt", importError:"Datei konnte nicht importiert werden", saveError:"Fehler beim Speichern im Ordner", permDenied:"Ordnerzugriff verweigert",
+          cardsNew:"Neu", cardTitle:"Titel", cardDesc:"Beschreibung (optional)", finish:"Erledigt", saveCard:"Karte speichern", cancel:"Abbrechen",
+          exportCards:"Exportieren (.json)", clearAll:"Alles löschen", noCards:"Noch keine Karten.<br>Klicke auf \"Neu\", um eine zu erstellen.", created:"Erstellt:", deadline:"Frist:",
+          removeAll:"Alle Karten entfernen?", untitled:"Ohne Titel", edit:"Bearbeiten", del:"Löschen",
+          tagsSearch:"Tag oder Text suchen…", allTags:"Alle", tagsSummary:"{t} Tags · {o} Vorkommen", tagsEmpty:"Noch keine Tags",
+          tagsEmptyHint:"Schreibe in einem Tab ein Wort, das mit <code>#</code> beginnt (z. B. <code>#idee</code>), und es erscheint hier.",
+          noMatch:"Keine Ergebnisse für diese Suche.", openTab:"Tab öffnen", lineAbbr:"Z",
+          info:[
+            "🌱 Der Fortschrittszähler steigt alle <b>10 Wörter</b> um eine Stufe. Das Symbol entwickelt sich: 🥚 → 🐣 → 🌱 → 🌿 → 🌳 → 🌸 → 🍎 → 👑.",
+            "🧮 Für <b>Berechnungen</b> beginne die Zeile mit <b>'='</b> und schreibe den Ausdruck. Drücke <b>Enter</b> für das Ergebnis.",
+            "📊 Für einen <b>Funktionsgraphen</b> beginne die Zeile mit <b>'@'</b> und einem Ausdruck in x (z. B. @x^2 + 1). Drücke <b>Enter</b>.",
+            "🏷️ Um etwas Wichtiges zu <b>#markieren</b>, beginne das Wort mit <b>'#'</b>. Alle Tags findest du unter <b>#Tags</b> im Seitenmenü.",
+            "✨ Klicke in eine Zeile oder markiere Text, um die <b>Formatierungsleiste</b> zu sehen (fett, kursiv, unterstrichen, durchgestrichen, markieren, Kontrollkästchen und Emoji).",
+            "📑 <b>Tabs:</b> Klick wählt aus, Doppelklick benennt um (Enter speichert, Esc bricht ab). Zum Sortieren ziehen.",
+            "💻 Mit dem Hintergrund <b>Code</b> werden die Zeichen { } [ ] ( ) &lt; &gt; \" ' wie in einem Programmiereditor eingefärbt.",
+            "📝 Erstelle <b>Karten</b> über die Schaltfläche unten rechts oder über das Menü.",
+            "🖼️ <b>Ziehe Bilder</b> auf eine Zeile, um sie in den Text einzufügen.",
+            "📁 Unter <b>Optionen › Speicher</b> wählst du einen Ordner auf dem Computer, um alles automatisch zu speichern. Ohne Ordner bleibt der Text im Browser.",
+            "📈 Das Diagramm <b>Aktivität</b> zeigt die pro Tag hinzugefügten Wörter, gesamt oder pro Tab."
+          ]
+        },
+        zh: {
+          openMenu:"打开菜单", close:"关闭", statusLabel:"你的进度", level:"等级", toNext:"个词后升级", wordsToday:"今日字数",
+          stages:["蛋","雏鸟","嫩芽","幼苗","大树","开花","结果","传奇"], nextStage:"下一次进化：等级 {n} 时变为 {e}", maxStage:"已达到最高进化！👑",
+          navSection:"工具", cards:"卡片", import:"导入", export:"导出", backupJson:"完整备份 (.json)", sound:"声音",
+          options:"选项", activity:"活动", last15:"最近 15 天", words:"字", total15:"合计", avg:"日均", global:"全部（全局）",
+          vsYesterday:"较昨天", sameAsYesterday:"与昨天相同", dayWords:"{d}：{n} 字",
+          storBrowser:"仅浏览器", storReconnect:"点击重新连接文件夹", saved:"已保存", pending:"等待中…",
+          secStorage:"存储", secAppearance:"外观", secGeneral:"常规", secInfo:"信息",
+          folder:"保存文件夹", chooseFolder:"选择文件夹", reconnect:"重新连接", saveNow:"立即保存", disconnect:"断开连接",
+          noFolder:"未选择文件夹——数据仅保存在浏览器缓存中。",
+          folderOk:"数据保存在此文件夹的 monolith-save.json 中。浏览器缓存仍作为备份。",
+          folderNeedsPerm:"出于安全原因，重新打开网站时浏览器会再次请求权限。请点击“重新连接”。",
+          fsUnsupported:"此浏览器无法选择文件夹（请使用 Chrome 或 Edge）。请使用导入和备份来保存文件。",
+          autosave:"自动保存", autosaveDesc:"停止输入 2 秒后保存到文件夹。",
+          importExport:"导入 / 导出", importDesc:"导入 .txt、.md 或 .html（每个文件成为新标签页），或恢复 .json 备份。",
+          background:"背景", bgDesc:"适用于所有标签页。", bgPlain:"纯色", bgGrid:"方格", bgDots:"点阵", bgLines:"横线", bgCode:"代码",
+          font:"编辑器字体", fontDefault:"默认 (Consolas)", fontCursive:"手写体 (Caveat)", fontSize:"字号",
+          fontNeedsNet:"离线：手写体和 Noto Sans 字体仅在联网时可用。",
+          fontOffline:"离线：正在使用默认字体。其他字体仅在联网时可用。",
+          soundDesc:"升级时播放声音。", language:"语言",
+          developedBy:"开发者", rights:"版权所有", version:"版本",
+          bold:"粗体", italic:"斜体", underline:"下划线", strike:"删除线", highlight:"高亮", checkbox:"复选框", emoji:"表情",
+          newTab:"新标签页", closeTab:"关闭标签页", renameHint:"双击重命名",
+          folderConnected:"文件夹已连接", loadedFromFolder:"文件夹中的版本较新，已加载。", savedToFolder:"已保存到文件夹",
+          imported:"文件已作为新标签页导入", confirmRestore:"恢复此备份？当前的标签页、卡片和设置将被替换。",
+          restored:"备份已恢复", importError:"无法导入文件", saveError:"保存到文件夹时出错", permDenied:"文件夹权限被拒绝",
+          cardsNew:"新建", cardTitle:"标题", cardDesc:"描述（可选）", finish:"完成", saveCard:"保存卡片", cancel:"取消",
+          exportCards:"导出 (.json)", clearAll:"全部清除", noCards:"还没有卡片。<br>点击“新建”创建。", created:"创建：", deadline:"截止：",
+          removeAll:"删除所有卡片？", untitled:"无标题", edit:"编辑", del:"删除",
+          tagsSearch:"搜索标签或文本…", allTags:"全部", tagsSummary:"{t} 个标签 · {o} 处", tagsEmpty:"还没有标签",
+          tagsEmptyHint:"在任意标签页中输入以 <code>#</code> 开头的词（如 <code>#想法</code>），它就会显示在这里。",
+          noMatch:"没有符合搜索的结果。", openTab:"打开标签页", lineAbbr:"行",
+          info:[
+            "🌱 每输入 <b>10 个词</b>，进度计数器升一级。图标会进化：🥚 → 🐣 → 🌱 → 🌿 → 🌳 → 🌸 → 🍎 → 👑。",
+            "🧮 进行<b>数学运算</b>：以 <b>'='</b> 开头输入表达式，按 <b>Enter</b> 查看结果。",
+            "📊 创建<b>函数图像</b>：以 <b>'@'</b> 开头输入含 x 的表达式（如 @x^2 + 1），按 <b>Enter</b>。",
+            "🏷️ 用 <b>'#'</b> 开头的词来<b>#标记</b>重要内容，可在侧边菜单的 <b>#Tags</b> 中查看所有标签。",
+            "✨ 点击一行或选中文本即可显示<b>格式工具栏</b>（粗体、斜体、下划线、删除线、高亮、复选框和表情）。",
+            "📑 <b>标签页：</b>单击选择，双击重命名（Enter 保存，Esc 取消），拖动可排序。",
+            "💻 使用<b>代码</b>背景时，字符 { } [ ] ( ) &lt; &gt; \" ' 会像编程编辑器一样着色。",
+            "📝 通过右下角按钮或菜单创建<b>卡片</b>。",
+            "🖼️ 将图片<b>拖放</b>到某一行即可插入文本。",
+            "📁 在<b>选项 › 存储</b>中选择电脑上的文件夹即可自动保存全部内容。未选择时，文本保存在浏览器中。",
+            "📈 <b>活动</b>图表显示每天新增的字数，可查看全部或单个标签页。"
+          ]
+        }
+      };
+      const LOCALES = { pt: "pt-BR", en: "en-US", es: "es-ES", fr: "fr-FR", de: "de-DE", zh: "zh-CN" };
+      let currentLang = (() => { try { return (JSON.parse(localStorage.getItem("monolithSettings") || "{}").lang) || "pt"; } catch (e) { return "pt"; } })();
+      function t(key, vars) {
+        let s = (I18N[currentLang] && I18N[currentLang][key] !== undefined) ? I18N[currentLang][key] : (I18N.pt[key] !== undefined ? I18N.pt[key] : key);
+        if (vars && typeof s === "string") Object.keys(vars).forEach(k => { s = s.split("{" + k + "}").join(vars[k]); });
+        return s;
+      }
+
       const editor = document.getElementById("editor");
 
       editor.addEventListener("click", (e) => {
@@ -1099,17 +1899,9 @@
       let Sound_effect=1
 
       function toggleSound() {
-        isSoundOn = !isSoundOn; // inverte o estado
-        const btn = document.getElementById("soundToggleBtn");
-        btn.textContent = isSoundOn ? "🔔" : "🔕";
-
-        if (isSoundOn) {
-          console.log("Som ligado");
-          Sound_effect=1
-        } else {
-          console.log("Som desligado");
-          Sound_effect=0
-        }
+        settings.sound = !settings.sound;
+        saveSettings();
+        refreshSoundUI();
       }
 
        function toggleMark() {
@@ -1495,11 +2287,9 @@
 
       function updateProgress() {
         const content = Array.from(editor.querySelectorAll(".line-content")).map(l => l.innerText).join("\n");
-        const charCount = content.length;
-        const score = Math.floor(charCount / 100);
-        const charsInCurrentHundred = charCount % 100;
-
-        const percent = (charsInCurrentHundred % 100) / 100 * 100;
+        const wordCount = countWords(content);               // contador por palavra
+        const score = Math.floor(wordCount / WORDS_PER_LEVEL); // 1 nível a cada 10 palavras
+        const percent = (wordCount % WORDS_PER_LEVEL) / WORDS_PER_LEVEL * 100;
         setProgress(percent);
 
 
@@ -1538,21 +2328,11 @@
         localStorage.setItem("monolithTabs", JSON.stringify(tabs));
         localStorage.setItem("monolithActiveTabId", activeTabId);
 
-        // localStorage.setItem("conteudoEditor", editor.innerHTML);
-
-        const lines = [...editor.children].map(line => {
-          const content = line.querySelector(".line-content");
-          return content.innerHTML;
-        });
-        localStorage.setItem("monolith", JSON.stringify(lines));
 
         updateLineNumbers();
         updateProgress();
       }
 
-      window.addEventListener("load", () => {
-        loadFromStorage()
-      });
 
       function loadFromStorage() {
         const storedTabs = localStorage.getItem("monolithTabs");
@@ -1573,13 +2353,6 @@
           switchTab(activeTabId); // Carrega o conteúdo da aba ativa
         }
 
-        const saved = JSON.parse(localStorage.getItem("monolith") || "[]");
-        const line = createLine(html);
-        if (saved.length > 0) {
-          saved.forEach(content => editor.appendChild(createLine(content)));
-        } else {
-          editor.appendChild(createLine());
-        }
         restoreCheckboxStates()
         updateLineNumbers();
         updateProgress();
@@ -1666,34 +2439,6 @@
           if (editorContains) {
             savedRange = range.cloneRange();
           }
-        }
-      });
-
-      document.getElementById("exportBtn").addEventListener("click", function(event) {
-          const exportOptions = document.getElementById("exportOptions");
-          exportOptions.classList.toggle("hidden");
-          event.stopPropagation();
-      });
-
-      document.addEventListener("click", function (event) {
-        const exportBtn = document.getElementById("exportBtn");
-        const exportOptions = document.getElementById("exportOptions");
-        const emojiPanel = document.getElementById("emojiPanel");
-        const infoPanel = document.getElementById("infoPanel");
-
-        // Se clicou fora do botão ou do menu
-        if (!exportOptions.classList.contains("hidden") && !exportBtn.contains(event.target) && !exportOptions.contains(event.target)) {
-            exportOptions.classList.add("hidden");
-        }
-
-        const emojiButton = document.querySelector('.actions button[onclick="toggleEmojiPanel()"]');
-        if (emojiButton && !emojiButton.contains(event.target) && !emojiPanel.contains(event.target)) {
-            emojiPanel.classList.add("hidden");
-        }
-
-        const infoButton = document.querySelector('.actions button[onclick="toggleInfo()"]');
-        if (infoButton && !infoButton.contains(event.target) && !infoPanel.contains(event.target)) {
-            infoPanel.classList.add("hidden");
         }
       });
 
@@ -1807,7 +2552,7 @@
           document.body.removeChild(link);
 
           // fecha o menu de exportação
-          document.getElementById("exportOptions").classList.add("hidden");
+          
         }
 
         else if (type === "doc") {
@@ -1845,7 +2590,7 @@
           downloadBlob(blob, "monolith-export.doc");  // use .doc
         }
 
-        document.getElementById("exportOptions").classList.add("hidden");
+        
       }
 
       function downloadBlob(blob, filename) {
@@ -1858,18 +2603,13 @@
       }
 
       function toggleInfo() {
-        const panel = document.getElementById("infoPanel");
-        panel.classList.toggle("hidden");
+        openOptions("secInfo");
       }
 
       function toggleEmojiPanel() {
         const panel = document.getElementById("emojiPanel");
         panel.classList.toggle("hidden");
-      }
-
-      function toggleExportMenu() {
-        const menu = document.getElementById("exportOptions");
-        menu.classList.toggle("hidden");
+        positionEmojiPanel();
       }
 
       function insertEmoji(emoji) {
@@ -2205,39 +2945,53 @@
         tabsWrapper.innerHTML = '';
 
         tabs.forEach(tab => {
-          const tabButton = document.createElement('button');
-          tabButton.className = `tab-button ${tab.id === activeTabId ? 'active' : ''}`;
-          tabButton.dataset.tabId = tab.id;
-          // torna arrastável
-          tabButton.setAttribute("draggable", "true");
+          const tabEl = document.createElement('div');
+          tabEl.className = `tab-button ${tab.id === activeTabId ? 'active' : ''}`;
+          tabEl.dataset.tabId = tab.id;
+          tabEl.setAttribute("role", "tab");
+          tabEl.setAttribute("draggable", "true");
+          tabEl.title = t('renameHint');
 
-          // título
           const titleSpan = document.createElement('span');
+          titleSpan.className = 'tab-title';
           titleSpan.textContent = tab.title;
-          tabButton.appendChild(titleSpan);
+          tabEl.appendChild(titleSpan);
 
-          // fechar
           const closeButton = document.createElement('span');
           closeButton.className = 'tab-close-button';
-          closeButton.dataset.tabId = tab.id;
+          closeButton.title = t('closeTab');
           closeButton.innerHTML = '&times;';
-          tabButton.appendChild(closeButton);
+          tabEl.appendChild(closeButton);
 
-          // cliques
-          titleSpan.addEventListener('click', () => switchTab(tab.id));
-          tabButton.addEventListener('dblclick', e => {
-            e.stopPropagation();
-            editTabTitle(tab.id, titleSpan);
+          tabEl.addEventListener('click', e => {
+            if (tabEl.classList.contains('editing') || e.target === closeButton) return;
+            if (tab.id !== activeTabId) switchTab(tab.id);
           });
+          tabEl.addEventListener('dblclick', e => {
+            if (tabEl.classList.contains('editing') || e.target === closeButton) return;
+            e.preventDefault();
+            e.stopPropagation();
+            if (tab.id !== activeTabId) switchTab(tab.id);
+            editTabTitle(tab.id, tabEl.querySelector('.tab-title'));
+          });
+          closeButton.addEventListener('mousedown', e => e.stopPropagation());
+          closeButton.addEventListener('dblclick', e => e.stopPropagation());
           closeButton.addEventListener('click', e => {
             e.stopPropagation();
             closeTab(tab.id);
           });
 
-          tabsWrapper.appendChild(tabButton);
+          tabsWrapper.appendChild(tabEl);
         });
 
         enableTabReordering();
+      }
+
+      function refreshTabActiveState() {
+        const els = Array.from(document.querySelectorAll('#tabsWrapper .tab-button'));
+        const same = els.length === tabs.length && els.every((el, i) => el.dataset.tabId === tabs[i].id);
+        if (!same) { renderTabs(); return; }
+        els.forEach(el => el.classList.toggle('active', el.dataset.tabId === activeTabId));
       }
 
       function createTab() {
@@ -2321,56 +3075,39 @@
       }
 
       function editTabTitle(tabId, titleSpanElement) {
+        if (!titleSpanElement) return;
+        const tabEl = titleSpanElement.parentNode;
         const currentTitle = titleSpanElement.textContent;
+        tabEl.classList.add('editing');
+        tabEl.setAttribute('draggable', 'false');
 
-        // Cria o campo de entrada (input)
         const input = document.createElement('input');
         input.type = 'text';
         input.value = currentTitle;
-        input.className = 'tab-title-input'; // Para estilização no CSS
+        input.className = 'tab-title-input';
+        tabEl.replaceChild(input, titleSpanElement);
+        input.focus();
+        input.select();
 
-        // Substitui o SPAN do título pelo INPUT no DOM
-        titleSpanElement.parentNode.replaceChild(input, titleSpanElement);
-
-        input.focus(); // Coloca o foco no input
-        input.select(); // Seleciona todo o texto para facilitar a edição
-
-        const saveTitle = () => {
-          let newTitle = input.value.trim();
-          if (newTitle === "") {
-            newTitle = currentTitle; // Se vazio, mantém o título anterior
+        let done = false;
+        const finish = (save) => {
+          if (done) return;
+          done = true;
+          if (save) {
+            const v = input.value.trim();
+            const tb = tabs.find(x => x.id === tabId);
+            if (tb && v) tb.title = v;
           }
-
-          // Atualiza o título no array 'tabs'
-          const tabToUpdate = tabs.find(t => t.id === tabId);
-          if (tabToUpdate) {
-            tabToUpdate.title = newTitle;
-          }
-
-          // CRÍTICO: Redesenha TODAS as abas.
-          // Isso garante que o elemento `titleSpan` seja recriado com o novo nome
-          // e, mais importante, que todos os event listeners (incluindo o dblclick)
-          // sejam anexados corretamente aos NOVOS elementos no DOM.
           renderTabs();
-
-          // Opcional: Reativa a aba atual para garantir o foco no editor, embora
-          // `renderTabs` e `switchTab` já deveriam fazer isso na maioria dos casos.
-          // Manter aqui como garantia de consistência.
-          switchTab(activeTabId);
-
-          updateStorage(); // Salva o estado atualizado das abas no localStorage
+          updateStorage();
         };
-
-        // Salva o título quando o input perde o foco
-        input.addEventListener('blur', saveTitle);
-
-        // Salva o título quando a tecla 'Enter' é pressionada
-        input.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            input.blur(); // Tira o foco do input, o que acionará o evento 'blur' e, por sua vez, 'saveTitle'
-            e.preventDefault(); // Previne que o Enter insira uma nova linha, caso o foco caia no editor
-          }
+        input.addEventListener('blur', () => finish(true));
+        input.addEventListener('keydown', e => {
+          e.stopPropagation();
+          if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+          else if (e.key === 'Escape') { e.preventDefault(); finish(false); }
         });
+        ['mousedown', 'click', 'dblclick'].forEach(ev => input.addEventListener(ev, e => e.stopPropagation()));
       }
 
       function switchTab(tabId) {
@@ -2398,7 +3135,7 @@
 
         restoreCheckboxStates() // verifica checkbox
 
-        renderTabs(); // Redesenha as abas para atualizar o estado ativo
+        refreshTabActiveState();
         updateLineNumbers(); // Atualiza os números das linhas
         updateProgress(); // Atualiza o progresso
 
@@ -2414,6 +3151,8 @@
           sel.addRange(range);
         }
 
+        if (isCodeMode()) highlightAll(); // realce de sintaxe no fundo Código
+        setWordBaseline();
         updateStorage(); // Salva o novo estado ativo da aba
       }
 
@@ -2496,12 +3235,6 @@
         td.appendChild(hc);
       }
 
-      window.addEventListener("DOMContentLoaded", () => {
-        const saved = localStorage.getItem("conteudoEditor");
-        if (saved) {
-          document.getElementById("editor").innerHTML = saved;
-        }
-      });
 
       function drawGraph(expr, container) {
         try {
@@ -2576,7 +3309,7 @@
               tabId,
               tabTitle: (tabs.find(t => t.id === tabId) || {}).title || tabId,
               lineIndex: idx,
-              excerpt: text.slice(0, 120)
+              excerpt: text.slice(0, 220)
             });
           });
         });
@@ -2613,97 +3346,6 @@
 
       /* --------- Funções do grafo (Cytoscape) --------- */
       let cyMapInstance = null;
-
-      /* função que cria/desenha o grafo no container exclusivo #graphMapCy */
-      function buildGraphMap() {
-        // assegura que o índice esteja atualizado
-        indexAllTabs();
-
-        const elements = [];
-        const seenTabs = new Set();
-
-        for (const tag in tagIndex) {
-          tagIndex[tag].forEach(entry => {
-            const safeTabId = String(entry.tabId);
-            if (!seenTabs.has(safeTabId)) {
-              elements.push({
-                data: { id: `g_tab_${encodeURIComponent(safeTabId)}`, label: entry.tabTitle, type: 'tab', tabId: safeTabId }
-              });
-              seenTabs.add(safeTabId);
-            }
-            const nodeId = `g_tag_${encodeURIComponent(tag)}_${encodeURIComponent(safeTabId)}_${entry.lineIndex}`;
-            elements.push({
-              data: {
-                id: nodeId,
-                label: `#${tag}`,
-                tag,
-                tabId: safeTabId,
-                lineIndex: Number(entry.lineIndex),
-                excerpt: entry.excerpt,
-                type: 'tag-instance'
-              }
-            });
-            elements.push({ data: { source: nodeId, target: `g_tab_${encodeURIComponent(safeTabId)}` } });
-          });
-        }
-
-        const container = document.getElementById('graphMapCy');
-        if (!container) return console.warn('graphMapCy not found');
-
-        container.innerHTML = ''; // limpar
-
-        // destruir instância anterior se existir
-        if (cyMapInstance) {
-          try { cyMapInstance.destroy(); } catch (e) {}
-          cyMapInstance = null;
-        }
-
-        cyMapInstance = cytoscape({
-          container: container,
-          elements,
-          style: [
-            { selector: 'node[type="tab"]', style: { 'font-family': 'Consolas', 'font-size': '22px', 'background-color': '#c9a202', 'label': 'data(label)', width: 'label', height: 'label', 'text-valign':'center', 'color':'black', 'font-weight': 'bold', 'text-wrap':'wrap', 'padding':'28px', 'shape':'circle' } },
-            { selector: 'node[type="tag-instance"]', style: { 'font-family': 'Consolas', 'font-size': '14px', 'background-color': '#0d2640', 'label': 'data(label)', 'text-valign':'center', 'text-halign': 'center', width: 'label', height: 'label', 'color':'white', 'text-wrap':'wrap', 'padding':'15px', 'shape':'circle' } },
-            { selector: 'edge', style: { 'line-color': '#7f8fa4', 'width': 1 } }
-          ],
-          layout: { name: 'cose', idealEdgeLength: 80, nodeOverlap: 24, refresh: 20 },
-          userZoomingEnabled: true,
-          userPanningEnabled: true,
-          wheelSensitivity: 0.15
-        });
-
-        // garantir que o container já tenha sido pintado — usar rAF/setTimeout e layout.once
-        requestAnimationFrame(() => {
-          setTimeout(() => {
-            try {
-              cyMapInstance.resize();
-              const layout = cyMapInstance.layout({ name: 'cose', idealEdgeLength: 80, nodeOverlap: 24, refresh: 20 });
-              layout.run();
-              layout.once('layoutstop', () => {
-                try { cyMapInstance.resize(); cyMapInstance.fit(40); cyMapInstance.center(); }
-                catch (err) { console.warn('cyMap fit error', err); }
-              });
-            } catch (err) {
-              console.warn('cyMap resize/layout error', err);
-            }
-          }, 80);
-        });
-
-        // clique em tag -> navegar (usa a sua função navigateToTagLocation)
-        cyMapInstance.on('tap', 'node[type="tag-instance"]', (evt) => {
-          const d = evt.target.data();
-          if (!d) return;
-          // chamada para a função já existente que troca de aba e rola para a linha
-          navigateToTagLocation(String(d.tabId), d.lineIndex, d.tag);
-        });
-
-        // clique em tab -> abrir aba
-        cyMapInstance.on('tap', 'node[type="tab"]', (evt) => {
-          const d = evt.target.data();
-          if (!d) return;
-          switchTab(String(d.tabId));
-        });
-      }
 
       function navigateToTagLocation(tabId, lineIndex, tagName) {
         console.log('navigateToTagLocation called', { tabId, lineIndex, tagName });
@@ -2924,7 +3566,7 @@
         function renderCards(){
           cardsContainer.innerHTML = '';
           if (!cards.length){
-            cardsContainer.innerHTML = '<div style="opacity:0.8;padding:18px;border-radius:8px;background:rgba(255,255,255,0.02)">No cards available.<br> Click "New" to create one.</div>';
+            cardsContainer.innerHTML = '<div style="opacity:0.8;padding:18px;border-radius:8px;background:rgba(255,255,255,0.02)">' + t('noCards') + '</div>';
             return;
           }
           cards.slice().reverse().forEach(card => { // mostra mais recentes primeiro
@@ -2934,17 +3576,17 @@
 
             el.innerHTML = `
               <div class="card-title">
-                <span>${escapeHtml(card.title || 'Sem título')}</span>
+                <span>${escapeHtml(card.title || t('untitled'))}</span>
                 <div>
-                  <button class="icon-btn toggle-complete" title="Finish">${card.completed ? '✅️' : '🔳'}</button>
-                  <button class="icon-btn edit-card" title="Edit">✏️</button>
-                  <button class="icon-btn delete-card" title="Delete">🗑️</button>
+                  <button class="icon-btn toggle-complete" title="${t('finish')}">${card.completed ? '✅️' : '🔳'}</button>
+                  <button class="icon-btn edit-card" title="${t('edit')}">✏️</button>
+                  <button class="icon-btn delete-card" title="${t('del')}">🗑️</button>
                 </div>
               </div>
               ${card.desc ? `<div class="card-desc">${escapeHtml(card.desc)}</div>` : ''}
               <div class="meta">
-                <span>Created: ${formatDate(card.createdAt)}</span>
-                ${card.due ? `<span>Deadline: ${formatDate(card.due)}</span>` : ''}
+                <span>${t('created')} ${formatDate(card.createdAt)}</span>
+                ${card.due ? `<span>${t('deadline')} ${formatDate(card.due)}</span>` : ''}
               </div>
             `;
             if (card.completed){
@@ -2964,10 +3606,10 @@
           try {
             if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) {
               const [y,m,day] = d.split('-').map(Number);
-              return new Date(y, m-1, day).toLocaleDateString();
+              return new Date(y, m-1, day).toLocaleDateString(LOCALES[currentLang]);
             }
             const dt = new Date(d);
-            return isNaN(dt.getTime()) ? String(d) : dt.toLocaleDateString();
+            return isNaN(dt.getTime()) ? String(d) : dt.toLocaleDateString(LOCALES[currentLang]);
           } catch(e){
             return String(d);
           }
@@ -3022,7 +3664,7 @@
 
         function saveFromForm(e){
           if (e) e.preventDefault();
-          const title = titleInput.value.trim() || 'Sem título';
+          const title = titleInput.value.trim() || t('untitled');
           const desc = descInput.value.trim();
           const due = dueInput.value || null;
           const completed = !!completedInput.checked;
@@ -3068,7 +3710,7 @@
         }
 
         function clearAll(){
-          if (!confirm('Remove all cards?')) return;
+          if (!confirm(t('removeAll'))) return;
           cards = [];
           persistCards();
           renderCards();
@@ -3105,35 +3747,994 @@
           }
         });
 
+        window.MonolithCards = {
+          get: () => cards,
+          set: (arr) => { cards = Array.isArray(arr) ? arr : []; persistCards(); renderCards(); },
+          render: () => renderCards()
+        };
+
         // init
         loadCards();
 
       })();
 
+
+      /* =====================================================================
+         v1.5 — Configurações, menu lateral, opções, pasta local, gráfico,
+                 barra flutuante, fundos, fontes, idiomas, níveis e #Tags
+         ===================================================================== */
+      function safeJSON(s, fb) { try { const v = JSON.parse(s); return v == null ? fb : v; } catch (e) { return fb; } }
+      function escapeHtmlG(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+      function $id(id) { return document.getElementById(id); }
+
+      const SETTINGS_KEY = "monolithSettings";
+      let settings = Object.assign({ lang: "pt", bg: "plain", font: "default", fontSize: 16, sound: true, autosave: true },
+                                   safeJSON(localStorage.getItem(SETTINGS_KEY), {}));
+      currentLang = I18N[settings.lang] ? settings.lang : "pt";
+
+      let suppressMark = true;
+      let lastSnapshot = null;
+
+      function saveSettings(mark = true) {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        if (mark) markModified();
+      }
+
+      /* ---------------- Toast ---------------- */
+      function toast(msg) {
+        const area = $id("toastArea");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        area.appendChild(el);
+        setTimeout(() => { el.style.transition = "opacity .4s"; el.style.opacity = "0"; }, 3600);
+        setTimeout(() => el.remove(), 4100);
+      }
+
+      /* ---------------- Bandeiras (SVG embutido) ---------------- */
+      function starPts(cx, cy, R, rot = -90) {
+        const pts = [];
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 ? R * 0.382 : R;
+          const a = (rot + i * 36) * Math.PI / 180;
+          pts.push((cx + r * Math.cos(a)).toFixed(2) + "," + (cy + r * Math.sin(a)).toFixed(2));
+        }
+        return pts.join(" ");
+      }
+      const FLAGS = (() => {
+        let us = '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/>';
+        for (let i = 0; i < 13; i += 2) us += `<rect y="${(i * 20 / 13).toFixed(2)}" width="30" height="${(20 / 13).toFixed(2)}" fill="#b22234"/>`;
+        us += '<rect width="13" height="10.77" fill="#3c3b6e"/>';
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) us += `<circle cx="${1.5 + c * 2.5}" cy="${1.5 + r * 2.6}" r="0.45" fill="#fff"/>`;
+        us += "</svg>";
+        return {
+          pt: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.4 27.6,10 15,17.6 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.5 9.1 Q15 7.9 19.5 10.7" stroke="#fff" stroke-width="0.9" fill="none"/></svg>',
+          en: us,
+          es: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg>',
+          fr: '<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#002395"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ed2939"/></svg>',
+          de: '<svg viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#dd0000"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/></svg>',
+          zh: `<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#de2910"/><polygon points="${starPts(5, 5, 3)}" fill="#ffde00"/><polygon points="${starPts(10, 2, 1)}" fill="#ffde00"/><polygon points="${starPts(12, 4, 1)}" fill="#ffde00"/><polygon points="${starPts(12, 7, 1)}" fill="#ffde00"/><polygon points="${starPts(10, 9, 1)}" fill="#ffde00"/></svg>`
+        };
+      })();
+      const LANG_LABELS = { pt: "PT", en: "EN", es: "ES", fr: "FR", de: "DE", zh: "中文" };
+
+      function renderLangRows() {
+        ["langRowMenu", "langRowOpt"].forEach(id => {
+          const row = $id(id);
+          if (!row) return;
+          row.innerHTML = Object.keys(LANG_LABELS).map(code =>
+            `<button class="lang-btn ${code === currentLang ? "active" : ""}" data-lang="${code}" title="${LANG_LABELS[code]}">${FLAGS[code]}<span>${LANG_LABELS[code]}</span></button>`
+          ).join("");
+        });
+      }
+      function setLanguage(code) {
+        if (!I18N[code]) return;
+        currentLang = code;
+        settings.lang = code;
+        saveSettings();
+        applyI18n();
+      }
+
+      function applyI18n() {
+        document.documentElement.lang = LOCALES[currentLang];
+        document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+        document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = t(el.dataset.i18nTitle); });
+        document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+        const set = (id, txt) => { const el = $id(id); if (el) el.textContent = txt; };
+        set("taskModalTitle", "📝 " + t("cards"));
+        set("newTaskBtn", t("cardsNew"));
+        set("cancelTaskBtn", t("cancel"));
+        set("exportTasksBtn", t("exportCards"));
+        set("clearAllTasksBtn", t("clearAll"));
+        if ($id("taskTitle")) $id("taskTitle").placeholder = t("cardTitle");
+        if ($id("taskDesc")) $id("taskDesc").placeholder = t("cardDesc");
+        const fin = $id("taskCompleted"); if (fin && fin.nextElementSibling) fin.nextElementSibling.textContent = t("finish");
+        const sub = document.querySelector('#taskForm button[type="submit"]'); if (sub) sub.textContent = t("saveCard");
+        const addBtn = document.querySelector(".add-tab-button"); if (addBtn) addBtn.title = t("newTab");
+        $id("openTaskCardsBtn").title = t("cards");
+        $id("infoList").innerHTML = t("info").map(p => `<p>${p}</p>`).join("");
+        renderLangRows();
+        if (window.MonolithCards) MonolithCards.render();
+        if (typeof renderTabs === "function" && tabs.length) renderTabs();
+        updateStorageUI();
+        updateMenuStatus();
+        renderWordChart();
+        updateNetNote();
+        if ($id("graphMapModal").classList.contains("graphmap-visible")) buildGraphMap();
+      }
+
+      /* ---------------- Realce de sintaxe (fundo Código) ---------------- */
+      const SYN_CLASS = { "{": "syn-brace", "}": "syn-brace", "[": "syn-bracket", "]": "syn-bracket", "(": "syn-paren", ")": "syn-paren",
+                          "<": "syn-angle", ">": "syn-angle", '"': "syn-dquote", "'": "syn-squote" };
+      const SYN_RE = /[{}\[\]()<>"']/;
+      function isCodeMode() { return settings.bg === "code"; }
+      function caretOffsetIn(root) {
+        const s = window.getSelection();
+        if (!s.rangeCount) return -1;
+        const r = s.getRangeAt(0);
+        if (!root.contains(r.endContainer)) return -1;
+        const pre = document.createRange();
+        pre.selectNodeContents(root);
+        pre.setEnd(r.endContainer, r.endOffset);
+        return pre.toString().length;
+      }
+      function setCaretOffset(root, offset) {
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let n, acc = 0, last = null;
+        while ((n = w.nextNode())) {
+          last = n;
+          const len = n.nodeValue.length;
+          if (acc + len >= offset) {
+            const r = document.createRange();
+            r.setStart(n, offset - acc); r.collapse(true);
+            const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+            return;
+          }
+          acc += len;
+        }
+        if (last) { const r = document.createRange(); r.setStart(last, last.nodeValue.length); r.collapse(true); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+      }
+      function unwrapSyntax(root) {
+        root.querySelectorAll("span.syn").forEach(sp => sp.replaceWith(document.createTextNode(sp.textContent)));
+        root.normalize();
+      }
+      function wrapSyntax(root) {
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode: n => (n.parentElement && n.parentElement.closest(".inline-graph, .js-plotly-plot, script, style")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+        });
+        const nodes = [];
+        let n;
+        while ((n = w.nextNode())) if (SYN_RE.test(n.nodeValue)) nodes.push(n);
+        nodes.forEach(tn => {
+          const frag = document.createDocumentFragment();
+          let buf = "";
+          for (const ch of tn.nodeValue) {
+            if (SYN_CLASS[ch]) {
+              if (buf) { frag.appendChild(document.createTextNode(buf)); buf = ""; }
+              const sp = document.createElement("span");
+              sp.className = "syn " + SYN_CLASS[ch];
+              sp.textContent = ch;
+              frag.appendChild(sp);
+            } else buf += ch;
+          }
+          if (buf) frag.appendChild(document.createTextNode(buf));
+          tn.replaceWith(frag);
+        });
+      }
+      function highlightLine(lc, keepCaret) {
+        if (!lc) return;
+        const off = keepCaret ? caretOffsetIn(lc) : -1;
+        unwrapSyntax(lc);
+        wrapSyntax(lc);
+        if (off >= 0) setCaretOffset(lc, off);
+      }
+      function highlightAll() {
+        if (!isCodeMode()) return;
+        editor.querySelectorAll(".line-content").forEach(lc => highlightLine(lc, document.activeElement && lc.contains(document.activeElement) || lc === document.activeElement));
+      }
+      function clearHighlightAll() {
+        editor.querySelectorAll(".line-content").forEach(lc => { if (lc.querySelector("span.syn")) unwrapSyntax(lc); });
+      }
+
+      /* ---------------- Fundo ---------------- */
+      function applyBackground() {
+        editor.classList.remove("bg-grid", "bg-dots", "bg-lines", "bg-code");
+        if (settings.bg && settings.bg !== "plain") editor.classList.add("bg-" + settings.bg);
+        document.querySelectorAll("#bgTiles .tile").forEach(tl => tl.classList.toggle("active", tl.dataset.bg === (settings.bg || "plain")));
+        if (isCodeMode()) highlightAll(); else clearHighlightAll();
+      }
+
+      /* ---------------- Fonte ---------------- */
+      const FONT_STACKS = { default: "Consolas, monospace", cursive: "'Caveat', cursive", noto: "'Noto Sans', sans-serif" };
+      const FONT_FAMILY = { cursive: "Caveat", noto: "Noto Sans" };
+      function setEditorFont(key) { document.documentElement.style.setProperty("--editor-font", FONT_STACKS[key] || FONT_STACKS.default); }
+      async function isFontAvailable(key) {
+        if (key === "default") return true;
+        if (!navigator.onLine) return false;
+        try {
+          const res = await Promise.race([
+            document.fonts.load(`16px "${FONT_FAMILY[key]}"`),
+            new Promise(r => setTimeout(() => r([]), 4000))
+          ]);
+          return !!(res && res.length);
+        } catch (e) { return false; }
+      }
+      async function applyFont(showToast = true) {
+        const key = settings.font || "default";
+        document.querySelectorAll("#fontTiles .tile").forEach(tl => tl.classList.toggle("active", tl.dataset.font === key));
+        if (key === "default") { setEditorFont("default"); return; }
+        const ok = await isFontAvailable(key);
+        if (ok) setEditorFont(key);
+        else { setEditorFont("default"); if (showToast) toast(t("fontOffline")); }
+        updateNetNote();
+      }
+      function updateNetNote() {
+        const off = !navigator.onLine;
+        const note = $id("fontNetNote"); if (note) note.classList.toggle("show", off);
+        document.querySelectorAll('#fontTiles .tile[data-font="cursive"], #fontTiles .tile[data-font="noto"]').forEach(tl => tl.classList.toggle("disabled", off));
+      }
+      function applyFontSize() {
+        const v = Math.min(26, Math.max(12, Number(settings.fontSize) || 16));
+        document.documentElement.style.setProperty("--fs", v + "px");
+        if ($id("optFontSize")) { $id("optFontSize").value = v; $id("optFontSizeVal").textContent = v + "px"; }
+      }
+
+      /* ---------------- Som ---------------- */
+      function refreshSoundUI() {
+        isSoundOn = !!settings.sound;
+        Sound_effect = settings.sound ? 1 : 0;
+        $id("miSoundSwitch").classList.toggle("on", !!settings.sound);
+        $id("miSoundIco").textContent = settings.sound ? "🔔" : "🔕";
+        $id("optSound").classList.toggle("on", !!settings.sound);
+      }
+
+      /* ---------------- Contagem de palavras ---------------- */
+      const WS_KEY = "monolithWordStats", WB_KEY = "monolithWordBase";
+      let wordStats = safeJSON(localStorage.getItem(WS_KEY), {});
+      let wordBase = safeJSON(localStorage.getItem(WB_KEY), {});
+      function dayKey(d = new Date()) {
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+      const CJK_RE = /[\u3400-\u9fff\uf900-\ufaff]/g;
+      function countWords(text) {
+        if (!text) return 0;
+        const cjk = (text.match(CJK_RE) || []).length;
+        const rest = text.replace(CJK_RE, " ");
+        const w = (rest.match(/[\p{L}\p{N}][\p{L}\p{N}'’_-]*/gu) || []).length;
+        return cjk + w;
+      }
+      function editorText() {
+        return Array.from(editor.querySelectorAll(".line-content")).map(l => l.innerText).join("\n");
+      }
+      function setWordBaseline() {
+        if (!activeTabId) return;
+        wordBase[activeTabId] = countWords(editorText());
+        localStorage.setItem(WB_KEY, JSON.stringify(wordBase));
+      }
+      function pruneWordStats() {
+        const limit = new Date(); limit.setDate(limit.getDate() - 120);
+        const lk = dayKey(limit);
+        Object.keys(wordStats).forEach(k => { if (k < lk) delete wordStats[k]; });
+      }
+      function trackWords() {
+        if (!activeTabId) return;
+        const cur = countWords(editorText());
+        const base = wordBase[activeTabId];
+        if (base === undefined) {
+          wordBase[activeTabId] = cur;
+        } else if (cur > base) {
+          const d = dayKey();
+          wordStats[d] = wordStats[d] || {};
+          wordStats[d][activeTabId] = (wordStats[d][activeTabId] || 0) + (cur - base);
+          wordBase[activeTabId] = cur;
+          pruneWordStats();
+          localStorage.setItem(WS_KEY, JSON.stringify(wordStats));
+        } else if (cur < base) {
+          wordBase[activeTabId] = cur;
+        } else {
+          return;
+        }
+        localStorage.setItem(WB_KEY, JSON.stringify(wordBase));
+      }
+      function getSeries(scope) {
+        const out = [];
+        for (let i = 14; i >= 0; i--) {
+          const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - i);
+          const day = wordStats[dayKey(d)] || {};
+          const v = scope === "global" ? Object.values(day).reduce((a, b) => a + b, 0) : (day[scope] || 0);
+          out.push({ date: d, v });
+        }
+        return out;
+      }
+      let wcSeries = [];
+      function renderWordChart() {
+        const sel = $id("wcScope");
+        if (!sel) return;
+        const prev = sel.value || "global";
+        sel.innerHTML = `<option value="global">${escapeHtmlG(t("global"))}</option>` +
+          tabs.map(tb => `<option value="${escapeHtmlG(tb.id)}">${escapeHtmlG(tb.title)}</option>`).join("");
+        sel.value = Array.from(sel.options).some(o => o.value === prev) ? prev : "global";
+
+        wcSeries = getSeries(sel.value);
+        const max = Math.max(1, ...wcSeries.map(s => s.v));
+        const nf = new Intl.NumberFormat(LOCALES[currentLang]);
+        $id("wcChart").innerHTML = wcSeries.map((s, i) => {
+          const h = s.v ? Math.max(6, (s.v / max) * 100) : 0;
+          return `<div class="wc-col${i === 14 ? " today" : ""}" data-i="${i}">
+                    <div class="wc-track"><div class="wc-fill${s.v ? "" : " zero"}" style="position:relative;height:${s.v ? h + "%" : "4px"}"><span class="wc-tip">${nf.format(s.v)}</span></div></div>
+                    <div class="wc-day">${s.date.getDate()}</div>
+                  </div>`;
+        }).join("");
+
+        const today = wcSeries[14].v, yest = wcSeries[13].v;
+        const total = wcSeries.reduce((a, s) => a + s.v, 0);
+        $id("wcTodayBig").textContent = nf.format(today);
+        $id("wcTotal").textContent = nf.format(total);
+        $id("wcAvg").textContent = nf.format(Math.round(total / 15));
+        const dEl = $id("wcDelta");
+        if (!today && !yest) { dEl.className = "wc-delta eq"; dEl.textContent = "—"; }
+        else if (today === yest) { dEl.className = "wc-delta eq"; dEl.textContent = t("sameAsYesterday"); }
+        else if (!yest) { dEl.className = "wc-delta up"; dEl.textContent = `+${nf.format(today)} ${t("vsYesterday")}`; }
+        else {
+          const pct = Math.round(((today - yest) / yest) * 100);
+          dEl.className = "wc-delta " + (pct >= 0 ? "up" : "down");
+          dEl.textContent = `${pct >= 0 ? "+" : ""}${pct}% ${t("vsYesterday")}`;
+        }
+        $id("wcCaption").textContent = "";
+      }
+
+      /* ---------------- Níveis e evolução ---------------- */
+      const WORDS_PER_LEVEL = 10;
+      const STAGES = [
+        { min: 0, icon: "🥚" }, { min: 5, icon: "🐣" }, { min: 10, icon: "🌱" }, { min: 25, icon: "🌿" },
+        { min: 50, icon: "🌳" }, { min: 100, icon: "🌸" }, { min: 200, icon: "🍎" }, { min: 500, icon: "👑" }
+      ];
+      function stageIndex(level) {
+        let idx = 0;
+        STAGES.forEach((s, i) => { if (level >= s.min) idx = i; });
+        return idx;
+      }
+      let lastStageIdx = null;
+      function updateMenuStatus() {
+        if (!$id("msLevel")) return;
+        const words = countWords(editorText());
+        const lvl = Math.floor(words / WORDS_PER_LEVEL), rem = words % WORDS_PER_LEVEL;
+        const si = stageIndex(lvl);
+        const names = t("stages");
+        $id("msLevel").textContent = lvl;
+        $id("msStage").textContent = "";
+        const av = $id("msAvatar");
+        av.textContent = STAGES[si].icon;
+        if (lastStageIdx !== null && si > lastStageIdx) { av.classList.remove("evolve"); void av.offsetWidth; av.classList.add("evolve"); }
+        lastStageIdx = si;
+        $id("msStagePath").innerHTML = STAGES.map((s, i) =>
+          `<span class="${i < si ? "done" : i === si ? "cur" : ""}" title="${escapeHtmlG(names[i])} · ${t("level")} ${s.min}+">${s.icon}</span>`).join("");
+        $id("msStageNext").textContent = si < STAGES.length - 1
+          ? t("nextStage", { e: STAGES[si + 1].icon + " " + names[si + 1], n: STAGES[si + 1].min })
+          : t("maxStage");
+        $id("msLvlFill").style.width = (rem / WORDS_PER_LEVEL * 100) + "%";
+        $id("msLvlText").textContent = `${WORDS_PER_LEVEL - rem} ${t("toNext")}`;
+        const today = Object.values(wordStats[dayKey()] || {}).reduce((a, b) => a + b, 0);
+        $id("msToday").textContent = new Intl.NumberFormat(LOCALES[currentLang]).format(today);
+      }
+      let menuRefreshTimer = null;
+      function scheduleMenuRefresh() {
+        clearTimeout(menuRefreshTimer);
+        menuRefreshTimer = setTimeout(() => { updateMenuStatus(); renderWordChart(); }, 400);
+      }
+
+      /* ---------------- Menu lateral ---------------- */
+      const sideMenu = $id("sideMenu"), sideOverlay = $id("sideOverlay");
+      function openSideMenu() {
+        hideFmtToolbar();
+        updateMenuStatus();
+        renderWordChart();
+        updateStorageUI();
+        sideMenu.classList.add("open");
+        sideOverlay.classList.add("open");
+        sideMenu.setAttribute("aria-hidden", "false");
+      }
+      function closeSideMenu() {
+        sideMenu.classList.remove("open");
+        sideOverlay.classList.remove("open");
+        sideMenu.setAttribute("aria-hidden", "true");
+        $id("miExportSub").classList.remove("open");
+        $id("miExportArrow").textContent = "▾";
+      }
+
+      /* ---------------- Tela de Opções ---------------- */
+      function openOptions(sec) {
+        closeSideMenu();
+        hideFmtToolbar();
+        updateStorageUI();
+        document.querySelectorAll("#bgTiles .tile").forEach(tl => tl.classList.toggle("active", tl.dataset.bg === (settings.bg || "plain")));
+        applyFontSize();
+        updateNetNote();
+        document.querySelectorAll("#fontTiles .tile").forEach(tl => tl.classList.toggle("active", tl.dataset.font === (settings.font || "default")));
+        $id("optAutosave").classList.toggle("on", !!settings.autosave);
+        showOptSection(sec || "secStorage");
+        $id("optModal").classList.add("open");
+      }
+      function closeOptions() { $id("optModal").classList.remove("open"); }
+      function showOptSection(sec) {
+        document.querySelectorAll(".opt-nav .side-item").forEach(i => i.classList.toggle("active", i.dataset.sec === sec));
+        document.querySelectorAll(".opt-section").forEach(s => s.classList.toggle("active", s.id === sec));
+      }
+
+      /* ---------------- Tela de #Tags ---------------- */
+      let tgSelected = "__all";
+      const TAG_COLORS = ["#ffd54a", "#4fc1ff", "#da70d6", "#4ade80", "#ff8a50", "#f87171", "#a78bfa", "#2dd4bf"];
+      function tagColor(name) { let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; return TAG_COLORS[h % TAG_COLORS.length]; }
+      function highlightTagsInText(text, onlyTag) {
+        return escapeHtmlG(text).replace(/#([\p{L}\p{N}_-]+)/gu, (m, name) =>
+          (!onlyTag || onlyTag === name) ? `<mark>${m}</mark>` : m);
+      }
+      function buildGraphMap() {
+        indexAllTabs();
+        const q = ($id("tgSearch").value || "").trim().toLowerCase();
+        const names = Object.keys(tagIndex).sort((a, b) => tagIndex[b].length - tagIndex[a].length || a.localeCompare(b));
+        const totalOcc = names.reduce((a, n) => a + tagIndex[n].length, 0);
+        $id("tgSummary").textContent = t("tagsSummary", { t: names.length, o: totalOcc });
+
+        if (!names.length) {
+          $id("tgList").innerHTML = "";
+          $id("tgList").style.display = "none";
+          $id("tgResults").innerHTML = `<div class="tg-empty"><div class="big">🏷️</div><b>${t("tagsEmpty")}</b><div>${t("tagsEmptyHint")}</div></div>`;
+          return;
+        }
+        $id("tgList").style.display = "";
+        if (tgSelected !== "__all" && !tagIndex[tgSelected]) tgSelected = "__all";
+
+        const visibleNames = names.filter(n => !q || n.toLowerCase().includes(q.replace(/^#/, "")) ||
+          tagIndex[n].some(e => (e.excerpt || "").toLowerCase().includes(q)));
+        $id("tgList").innerHTML =
+          `<div class="tg-chip ${tgSelected === "__all" ? "active" : ""}" data-tag="__all"><span class="tg-name">✨ ${t("allTags")}</span><span class="tg-count">${totalOcc}</span></div>` +
+          visibleNames.map(n => `<div class="tg-chip ${tgSelected === n ? "active" : ""}" data-tag="${escapeHtmlG(n)}"><span class="tg-name"><span class="tg-dot" style="background:${tagColor(n)}"></span>#${escapeHtmlG(n)}</span><span class="tg-count">${tagIndex[n].length}</span></div>`).join("");
+
+        // ocorrências agrupadas por aba
+        const seen = new Set();
+        const entries = [];
+        (tgSelected === "__all" ? names : [tgSelected]).forEach(n => tagIndex[n].forEach(e => {
+          const key = e.tabId + "|" + e.lineIndex;
+          if (seen.has(key)) return;
+          if (q && !(n.toLowerCase().includes(q.replace(/^#/, "")) || (e.excerpt || "").toLowerCase().includes(q))) return;
+          seen.add(key);
+          entries.push(Object.assign({ tag: n }, e));
+        }));
+        if (!entries.length) { $id("tgResults").innerHTML = `<div class="tg-empty"><div class="big">🔎</div>${t("noMatch")}</div>`; return; }
+        const order = tabs.map(tb => String(tb.id));
+        const groups = {};
+        entries.forEach(e => { (groups[e.tabId] = groups[e.tabId] || []).push(e); });
+        const onlyTag = tgSelected === "__all" ? null : tgSelected;
+        $id("tgResults").innerHTML = Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(tid => {
+          const tb = tabs.find(x => String(x.id) === tid);
+          const list = groups[tid].sort((a, b) => a.lineIndex - b.lineIndex);
+          return `<div class="tg-group">
+              <div class="tg-group-head" data-tab="${escapeHtmlG(tid)}" title="${t("openTab")}"><span class="side-ico">📄</span><b>${escapeHtmlG(tb ? tb.title : tid)}</b><small>${list.length}</small></div>
+              ${list.map(e => `<div class="tg-occ" data-tab="${escapeHtmlG(tid)}" data-line="${e.lineIndex}" data-tag="${escapeHtmlG(e.tag)}">
+                  <span class="tg-line">${t("lineAbbr")}${e.lineIndex + 1}</span>
+                  <span class="tg-excerpt">${highlightTagsInText(e.excerpt || "", onlyTag)}</span>
+                  <span class="tg-go">→</span></div>`).join("")}
+            </div>`;
+        }).join("");
+      }
+      function closeTagsModal() {
+        const modal = $id("graphMapModal");
+        modal.classList.remove("graphmap-visible");
+        modal.style.display = "none";
+      }
+
+      /* ---------------- Pasta local (File System Access API) ---------------- */
+      const FS_SUPPORTED = "showDirectoryPicker" in window;
+      const SAVE_FILE = "monolith-save.json";
+      let dirHandle = null, folderPerm = "none", lastFolderSave = null, saveTimer = null, modifiedSinceSave = false;
+
+      function idbOpen() {
+        return new Promise((res, rej) => {
+          const r = indexedDB.open("monolithFS", 1);
+          r.onupgradeneeded = () => r.result.createObjectStore("kv");
+          r.onsuccess = () => res(r.result);
+          r.onerror = () => rej(r.error);
+        });
+      }
+      async function idbGet(k) { const db = await idbOpen(); return new Promise((res, rej) => { const q = db.transaction("kv", "readonly").objectStore("kv").get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); }
+      async function idbSet(k, v) { const db = await idbOpen(); return new Promise((res, rej) => { const tx = db.transaction("kv", "readwrite"); tx.objectStore("kv").put(v, k); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
+      async function idbDel(k) { const db = await idbOpen(); return new Promise((res, rej) => { const tx = db.transaction("kv", "readwrite"); tx.objectStore("kv").delete(k); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
+
+      function computeSnapshot() {
+        return (localStorage.getItem("monolithTabs") || "") + "|" + (localStorage.getItem("monolithTaskCards") || "");
+      }
+      function markModified() {
+        if (suppressMark) return;
+        localStorage.setItem("monolithSavedAt", String(Date.now()));
+        modifiedSinceSave = true;
+        scheduleAutosave();
+        updateStorageUI();
+      }
+      function scheduleAutosave() {
+        if (!dirHandle || folderPerm !== "granted" || !settings.autosave) return;
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => writeToFolder(false), 2000);
+      }
+      function buildSaveData() {
+        const ct = tabs.find(tb => tb.id === activeTabId);
+        if (ct) ct.content = editor.innerHTML;
+        return {
+          app: "Monolith+", version: "1.5",
+          savedAt: Number(localStorage.getItem("monolithSavedAt")) || Date.now(),
+          activeTabId, tabs,
+          cards: window.MonolithCards ? MonolithCards.get() : safeJSON(localStorage.getItem("monolithTaskCards"), []),
+          settings, wordStats
+        };
+      }
+      async function writeToFolder(manual) {
+        if (!dirHandle || folderPerm !== "granted") return false;
+        try {
+          const fh = await dirHandle.getFileHandle(SAVE_FILE, { create: true });
+          const w = await fh.createWritable();
+          await w.write(JSON.stringify(buildSaveData()));
+          await w.close();
+          lastFolderSave = new Date();
+          modifiedSinceSave = false;
+          updateStorageUI();
+          if (manual) toast(t("savedToFolder"));
+          return true;
+        } catch (e) {
+          console.error(e);
+          toast(t("saveError"));
+          return false;
+        }
+      }
+      async function readFromFolder() {
+        try {
+          const fh = await dirHandle.getFileHandle(SAVE_FILE);
+          const f = await fh.getFile();
+          return JSON.parse(await f.text());
+        } catch (e) { return null; }
+      }
+      async function syncWithFolder() {
+        const data = await readFromFolder();
+        const localTs = Number(localStorage.getItem("monolithSavedAt")) || 0;
+        if (data && Array.isArray(data.tabs) && (Number(data.savedAt) || 0) > localTs) {
+          applyBackup(data, { keepTs: true });
+          lastFolderSave = new Date(Number(data.savedAt));
+          modifiedSinceSave = false;
+          toast(t("loadedFromFolder"));
+        } else {
+          await writeToFolder(false);
+        }
+        updateStorageUI();
+      }
+      async function chooseFolder() {
+        if (!FS_SUPPORTED) { toast(t("fsUnsupported")); return; }
+        try {
+          const h = await window.showDirectoryPicker({ id: "monolith", mode: "readwrite" });
+          dirHandle = h;
+          folderPerm = "granted";
+          await idbSet("dir", h);
+          toast(t("folderConnected") + ": " + h.name);
+          await syncWithFolder();
+        } catch (e) {
+          if (e && e.name !== "AbortError") toast(t("permDenied"));
+        }
+        updateStorageUI();
+      }
+      async function reconnectFolder() {
+        if (!dirHandle) return;
+        try {
+          const p = await dirHandle.requestPermission({ mode: "readwrite" });
+          if (p === "granted") { folderPerm = "granted"; await syncWithFolder(); }
+          else toast(t("permDenied"));
+        } catch (e) { toast(t("permDenied")); }
+        updateStorageUI();
+      }
+      async function disconnectFolder() {
+        dirHandle = null; folderPerm = "none"; lastFolderSave = null;
+        try { await idbDel("dir"); } catch (e) {}
+        updateStorageUI();
+      }
+      async function initFolder() {
+        if (!FS_SUPPORTED) { updateStorageUI(); return; }
+        try {
+          const h = await idbGet("dir");
+          if (!h) { updateStorageUI(); return; }
+          dirHandle = h;
+          const p = await h.queryPermission({ mode: "readwrite" });
+          folderPerm = p === "granted" ? "granted" : "prompt";
+          if (folderPerm === "granted") await syncWithFolder();
+        } catch (e) { console.warn(e); }
+        updateStorageUI();
+      }
+      function hhmm(d) { return d.toLocaleTimeString(LOCALES[currentLang], { hour: "2-digit", minute: "2-digit" }); }
+      function updateStorageUI() {
+        const ms = $id("msStorage");
+        if (ms) {
+          ms.classList.remove("warn");
+          if (dirHandle && folderPerm === "prompt") { ms.textContent = "⚠️ " + t("storReconnect"); ms.classList.add("warn"); }
+          else if (dirHandle && folderPerm === "granted") {
+            ms.textContent = `📁 ${dirHandle.name} · ` + (lastFolderSave && !modifiedSinceSave ? `✓ ${t("saved")} ${hhmm(lastFolderSave)}` : t("pending"));
+          } else ms.textContent = "💾 " + t("storBrowser");
+        }
+        const desc = $id("optFolderDesc");
+        if (!desc) return;
+        const nameEl = $id("optFolderName");
+        const show = (id, v) => { $id(id).style.display = v ? "" : "none"; };
+        if (!FS_SUPPORTED) {
+          desc.textContent = t("fsUnsupported");
+          nameEl.style.display = "none";
+          ["optChooseFolder", "optReconnect", "optSaveNow", "optDisconnect"].forEach(id => show(id, false));
+          return;
+        }
+        if (!dirHandle) {
+          desc.textContent = t("noFolder");
+          nameEl.style.display = "none";
+          show("optChooseFolder", true); show("optReconnect", false); show("optSaveNow", false); show("optDisconnect", false);
+        } else {
+          nameEl.style.display = "";
+          nameEl.textContent = "📁 " + dirHandle.name + " / " + SAVE_FILE + (lastFolderSave ? "  ·  " + t("saved") + " " + hhmm(lastFolderSave) : "");
+          desc.textContent = folderPerm === "granted" ? t("folderOk") : t("folderNeedsPerm");
+          show("optChooseFolder", true);
+          show("optReconnect", folderPerm !== "granted");
+          show("optSaveNow", folderPerm === "granted");
+          show("optDisconnect", true);
+        }
+      }
+
+      /* ---------------- Backup / restauração ---------------- */
+      function exportBackup() {
+        const blob = new Blob([JSON.stringify(buildSaveData(), null, 2)], { type: "application/json" });
+        downloadBlob(blob, `monolith-backup-${dayKey()}.json`);
+      }
+      function applyBackup(data, opts = {}) {
+        suppressMark = true;
+        try {
+          if (data.settings) {
+            settings = Object.assign(settings, data.settings);
+            currentLang = I18N[settings.lang] ? settings.lang : currentLang;
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+          }
+          if (data.wordStats && typeof data.wordStats === "object") {
+            wordStats = data.wordStats;
+            localStorage.setItem(WS_KEY, JSON.stringify(wordStats));
+          }
+          if (Array.isArray(data.cards) && window.MonolithCards) MonolithCards.set(data.cards);
+          tabs = (data.tabs || []).filter(tb => tb && tb.id && tb.title !== undefined);
+          tabs.forEach(tb => { if (tb.content === undefined) tb.content = ""; });
+          activeTabId = null;
+          if (!tabs.length) createTab();
+          else {
+            const target = tabs.some(tb => tb.id === data.activeTabId) ? data.activeTabId : tabs[0].id;
+            renderTabs();
+            switchTab(target);
+          }
+          applyAllSettings(false);
+        } finally {
+          suppressMark = false;
+        }
+        lastSnapshot = computeSnapshot();
+        if (opts.keepTs) localStorage.setItem("monolithSavedAt", String(Number(data.savedAt) || Date.now()));
+        else markModified();
+      }
+
+      /* ---------------- Importação ---------------- */
+      function htmlToLines(html) {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        doc.querySelectorAll("script,style,iframe,object,embed,link,meta").forEach(n => n.remove());
+        doc.querySelectorAll("*").forEach(el => Array.from(el.attributes).forEach(a => {
+          if (/^on/i.test(a.name) || ((a.name === "href" || a.name === "src") && /^\s*javascript:/i.test(a.value))) el.removeAttribute(a.name);
+        }));
+        const lc = doc.querySelectorAll(".line-content");
+        if (lc.length) return Array.from(lc).map(e => e.innerHTML);
+        doc.querySelectorAll("br").forEach(b => b.replaceWith("\n"));
+        doc.querySelectorAll("p,div,li,h1,h2,h3,h4,h5,h6,tr,blockquote,pre").forEach(b => b.append("\n"));
+        const txt = (doc.body.textContent || "").replace(/\n{3,}/g, "\n\n").trim();
+        return txt.split("\n").map(escapeHtmlG);
+      }
+      async function importFile(file) {
+        try {
+          const name = file.name;
+          const ext = (name.split(".").pop() || "").toLowerCase();
+          const text = await file.text();
+          if (ext === "json") {
+            const data = JSON.parse(text);
+            if (!data || !Array.isArray(data.tabs)) throw new Error("invalid backup");
+            if (confirm(t("confirmRestore"))) { applyBackup(data); toast(t("restored")); }
+            return;
+          }
+          let lines = (ext === "html" || ext === "htm") ? htmlToLines(text)
+                    : text.replace(/\r\n?/g, "\n").split("\n").map(escapeHtmlG);
+          if (!lines.length) lines = [""];
+          const content = lines.map(h => createLine(h).outerHTML).join("");
+          const id = generateUniqueId();
+          tabs.push({ id, title: name.replace(/\.[^.]+$/, "").slice(0, 40) || "Import", content });
+          renderTabs();
+          switchTab(id);
+          toast(t("imported") + ": " + name);
+        } catch (err) {
+          console.error(err);
+          toast(t("importError") + ": " + file.name);
+        }
+      }
+
+      /* ---------------- Barra flutuante de formatação ---------------- */
+      const fmtBar = $id("fmtToolbar");
+      function emojiPanelEl() { return $id("emojiPanel"); }
+      function editorRange() {
+        const s = window.getSelection();
+        if (!s.rangeCount) return null;
+        const r = s.getRangeAt(0);
+        const n = r.commonAncestorContainer;
+        const el = n.nodeType === 1 ? n : n.parentElement;
+        if (!el || !editor.contains(el)) return null;
+        if (!r.collapsed) return r;
+        return el.closest(".line-content") ? r : null;
+      }
+      function showFmtToolbar() {
+        if (sideMenu.classList.contains("open") || $id("optModal").classList.contains("open")) return;
+        const r = editorRange();
+        if (!r) { hideFmtToolbar(); return; }
+        fmtBar.classList.add("show");
+        positionFmtToolbar();
+        updateFmtState();
+      }
+      function hideFmtToolbar() {
+        fmtBar.classList.remove("show");
+        const ep = emojiPanelEl(); if (ep) ep.classList.add("hidden");
+      }
+      function positionFmtToolbar() {
+        if (!fmtBar.classList.contains("show")) return;
+        const r = editorRange();
+        if (!r) return;
+        let rect = r.getBoundingClientRect();
+        if (r.collapsed || (!rect.width && !rect.height)) {
+          const rects = r.getClientRects();
+          if (rects.length) rect = rects[0];
+          if (!rects.length || (rect.top === 0 && rect.left === 0)) {
+            const n = r.startContainer;
+            const base = (n.nodeType === 1 ? n : n.parentElement);
+            const lc = base.closest(".line-content") || base;
+            const lr = lc.getBoundingClientRect();
+            rect = { left: lr.left + 4, top: lr.top, bottom: lr.top + Math.min(lr.height, 26), width: 0, height: 0 };
+          }
+        }
+        const bw = fmtBar.offsetWidth, bh = fmtBar.offsetHeight;
+        let left = r.collapsed ? rect.left - 16 : rect.left + rect.width / 2 - bw / 2;
+        let top = rect.top - bh - 8;
+        if (top < 120) top = rect.bottom + 8;
+        left = Math.max(8, Math.min(left, window.innerWidth - bw - 8));
+        fmtBar.style.left = left + "px";
+        fmtBar.style.top = top + "px";
+        positionEmojiPanel();
+      }
+      function positionEmojiPanel() {
+        const ep = emojiPanelEl();
+        if (!ep || ep.classList.contains("hidden")) return;
+        const b = fmtBar.getBoundingClientRect();
+        const ph = ep.offsetHeight || 200, pw = ep.offsetWidth || 300;
+        let top = b.bottom + 6;
+        if (top + ph > window.innerHeight - 8) top = Math.max(8, b.top - ph - 6);
+        const left = Math.max(8, Math.min(b.left, window.innerWidth - pw - 8));
+        ep.style.top = top + "px";
+        ep.style.left = left + "px";
+      }
+      function updateFmtState() {
+        fmtBar.querySelectorAll("button[data-cmd]").forEach(b => {
+          const c = b.dataset.cmd;
+          let on = false;
+          if (["bold", "italic", "underline", "strikeThrough"].includes(c)) {
+            try { on = document.queryCommandState(c); } catch (e) {}
+          } else if (c === "mark") {
+            const s = window.getSelection();
+            if (s.rangeCount) {
+              const n = s.getRangeAt(0).commonAncestorContainer;
+              const el = n.nodeType === 1 ? n : n.parentElement;
+              on = !!(el && el.closest("mark"));
+            }
+          }
+          b.classList.toggle("on", on);
+        });
+      }
+
+      /* ---------------- Ligações de eventos ---------------- */
+      function bindV15Events() {
+        $id("menuToggleBtn").addEventListener("click", openSideMenu);
+        $id("sideCloseBtn").addEventListener("click", closeSideMenu);
+        sideOverlay.addEventListener("click", closeSideMenu);
+        $id("miCards").addEventListener("click", () => { closeSideMenu(); $id("openTaskCardsBtn").click(); });
+        $id("graphMapBtn").addEventListener("click", () => { closeSideMenu(); tgSelected = "__all"; $id("tgSearch").value = ""; });
+        $id("miImport").addEventListener("click", () => { closeSideMenu(); $id("importFileInput").click(); });
+        $id("miExport").addEventListener("click", () => {
+          const sub = $id("miExportSub");
+          sub.classList.toggle("open");
+          $id("miExportArrow").textContent = sub.classList.contains("open") ? "▴" : "▾";
+        });
+        $id("miExportSub").addEventListener("click", e => {
+          const li = e.target.closest("li[data-export]");
+          if (!li) return;
+          closeSideMenu();
+          if (li.dataset.export === "backup") exportBackup();
+          else exportAs(li.dataset.export);
+        });
+        $id("miSound").addEventListener("click", toggleSound);
+        $id("miOptions").addEventListener("click", () => openOptions("secStorage"));
+        $id("msStorage").addEventListener("click", () => { if (dirHandle && folderPerm === "prompt") reconnectFolder(); });
+        $id("wcScope").addEventListener("change", renderWordChart);
+        $id("wcChart").addEventListener("mouseover", e => {
+          const col = e.target.closest(".wc-col");
+          if (!col) return;
+          const s = wcSeries[Number(col.dataset.i)];
+          if (!s) return;
+          const d = s.date.toLocaleDateString(LOCALES[currentLang], { weekday: "short", day: "2-digit", month: "short" });
+          $id("wcCaption").textContent = t("dayWords", { n: new Intl.NumberFormat(LOCALES[currentLang]).format(s.v), d });
+        });
+        $id("wcChart").addEventListener("mouseleave", () => { $id("wcCaption").textContent = ""; });
+        document.addEventListener("click", e => {
+          const lb = e.target.closest(".lang-btn");
+          if (lb) setLanguage(lb.dataset.lang);
+        });
+
+        // #Tags
+        $id("tgSearch").addEventListener("input", buildGraphMap);
+        $id("tgList").addEventListener("click", e => {
+          const c = e.target.closest(".tg-chip"); if (!c) return;
+          tgSelected = c.dataset.tag; buildGraphMap();
+        });
+        $id("tgResults").addEventListener("click", e => {
+          const occ = e.target.closest(".tg-occ");
+          if (occ) { navigateToTagLocation(occ.dataset.tab, Number(occ.dataset.line), occ.dataset.tag); return; }
+          const gh = e.target.closest(".tg-group-head");
+          if (gh) { closeTagsModal(); switchTab(gh.dataset.tab); }
+        });
+
+        // Opções
+        $id("optCloseBtn").addEventListener("click", closeOptions);
+        $id("optModal").addEventListener("mousedown", e => { if (e.target.id === "optModal") closeOptions(); });
+        document.querySelectorAll(".opt-nav .side-item").forEach(i => i.addEventListener("click", () => showOptSection(i.dataset.sec)));
+        $id("optChooseFolder").addEventListener("click", chooseFolder);
+        $id("optReconnect").addEventListener("click", reconnectFolder);
+        $id("optSaveNow").addEventListener("click", () => writeToFolder(true));
+        $id("optDisconnect").addEventListener("click", disconnectFolder);
+        $id("optAutosave").addEventListener("click", () => {
+          settings.autosave = !settings.autosave;
+          $id("optAutosave").classList.toggle("on", settings.autosave);
+          saveSettings(false);
+          if (settings.autosave && modifiedSinceSave) scheduleAutosave();
+        });
+        $id("optImport").addEventListener("click", () => $id("importFileInput").click());
+        $id("optBackup").addEventListener("click", exportBackup);
+        $id("optSound").addEventListener("click", toggleSound);
+        $id("bgTiles").addEventListener("click", e => {
+          const tl = e.target.closest(".tile"); if (!tl) return;
+          settings.bg = tl.dataset.bg; saveSettings(); applyBackground(); updateStorage();
+        });
+        $id("fontTiles").addEventListener("click", e => {
+          const tl = e.target.closest(".tile"); if (!tl) return;
+          settings.font = tl.dataset.font; saveSettings(); applyFont(true);
+        });
+        $id("optFontSize").addEventListener("input", e => { settings.fontSize = Number(e.target.value); applyFontSize(); });
+        $id("optFontSize").addEventListener("change", () => saveSettings());
+        window.addEventListener("online", () => { updateNetNote(); applyFont(false); });
+        window.addEventListener("offline", updateNetNote);
+
+        // Importação
+        $id("importFileInput").addEventListener("change", async e => {
+          const files = Array.from(e.target.files || []);
+          e.target.value = "";
+          for (const f of files) await importFile(f);
+        });
+
+        // Realce de sintaxe ao digitar (fundo Código)
+        let composing = false;
+        editor.addEventListener("compositionstart", () => { composing = true; });
+        editor.addEventListener("compositionend", e => { composing = false; if (isCodeMode()) highlightLine(e.target.closest && e.target.closest(".line-content"), true); });
+        editor.addEventListener("input", e => {
+          if (!isCodeMode() || composing || e.isComposing) return;
+          const s = window.getSelection();
+          if (!s.rangeCount) return;
+          const n = s.getRangeAt(0).startContainer;
+          const el = n.nodeType === 1 ? n : n.parentElement;
+          const lc = el && el.closest(".line-content");
+          if (lc && (SYN_RE.test(lc.textContent) || lc.querySelector("span.syn"))) highlightLine(lc, true);
+        });
+        editor.addEventListener("paste", () => { if (isCodeMode()) setTimeout(highlightAll, 0); });
+
+        // Barra flutuante
+        fmtBar.addEventListener("mousedown", e => e.preventDefault());
+        fmtBar.addEventListener("click", e => {
+          const b = e.target.closest("button[data-cmd]");
+          if (!b) return;
+          const c = b.dataset.cmd;
+          if (c === "emoji") { toggleEmojiPanel(); return; }
+          if (c === "mark") {
+            const s = window.getSelection();
+            if (s.rangeCount && !s.isCollapsed) toggleMark();
+          } else if (c === "checkbox") {
+            insertCheckbox();
+          } else {
+            formatText(c);
+          }
+          updateFmtState();
+          setTimeout(positionFmtToolbar, 0);
+        });
+        editor.addEventListener("mouseup", () => setTimeout(showFmtToolbar, 0));
+        editor.addEventListener("keydown", e => {
+          const typing = (e.key.length === 1 && !e.ctrlKey && !e.metaKey) || ["Enter", "Backspace", "Delete", "Tab"].includes(e.key);
+          if (typing) hideFmtToolbar();
+        });
+        document.addEventListener("keyup", e => {
+          if (!e.shiftKey && !e.key.startsWith("Arrow")) return;
+          const s = window.getSelection();
+          if (s.rangeCount && !s.isCollapsed && editorRange()) showFmtToolbar();
+        });
+        document.addEventListener("mousedown", e => {
+          const ep = emojiPanelEl();
+          if (ep && ep.contains(e.target)) { e.preventDefault(); return; }
+          if (fmtBar.contains(e.target)) return;
+          if (!editor.contains(e.target)) hideFmtToolbar();
+          else if (ep) ep.classList.add("hidden");
+        });
+        document.addEventListener("selectionchange", () => {
+          if (!fmtBar.classList.contains("show")) return;
+          if (!editorRange()) { hideFmtToolbar(); return; }
+          requestAnimationFrame(() => { positionFmtToolbar(); updateFmtState(); });
+        });
+        editor.addEventListener("scroll", () => { if (fmtBar.classList.contains("show")) positionFmtToolbar(); });
+        window.addEventListener("resize", hideFmtToolbar);
+
+        document.addEventListener("keydown", e => {
+          if (e.key !== "Escape") return;
+          if ($id("optModal").classList.contains("open")) closeOptions();
+          else if (sideMenu.classList.contains("open")) closeSideMenu();
+          hideFmtToolbar();
+        });
+
+        window.addEventListener("beforeunload", () => {
+          if (modifiedSinceSave && dirHandle && folderPerm === "granted") writeToFolder(false);
+        });
+        window.addEventListener("load", () => applyFont(true));
+      }
+
+      function applyAllSettings(checkFont) {
+        refreshSoundUI();
+        applyBackground();
+        applyFontSize();
+        applyFont(!!checkFont);
+        applyI18n();
+      }
+
+      /* Envolve o updateStorage: palavras, marcação de alteração e autosave */
+      const _updateStorageBase = updateStorage;
+      updateStorage = function (...args) {
+        _updateStorageBase(...args);
+        try { trackWords(); } catch (e) { console.warn(e); }
+        const snap = computeSnapshot();
+        if (!suppressMark && lastSnapshot !== null && snap !== lastSnapshot) markModified();
+        lastSnapshot = snap;
+        if (sideMenu.classList.contains("open")) scheduleMenuRefresh();
+      };
+
+      function initV15() {
+        localStorage.removeItem("monolith");
+        localStorage.removeItem("conteudoEditor");
+        bindV15Events();
+        refreshSoundUI();
+        applyBackground();
+        applyFontSize();
+        document.querySelectorAll("#fontTiles .tile").forEach(tl => tl.classList.toggle("active", tl.dataset.font === (settings.font || "default")));
+        if ((settings.font || "default") !== "default") setEditorFont(settings.font);
+        applyI18n();
+        setWordBaseline();
+        updateProgress();
+        lastSnapshot = computeSnapshot();
+        suppressMark = false;
+        initFolder();
+      }
+
       loadFromStorage();
+      initV15();
     </script>
     <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.js"></script>
-    <script src="https://unpkg.com/cytoscape@3.23.0/dist/cytoscape.min.js"></script>
-
-    <!-- Painel de Informações -->
-    <div id="infoPanel" class="modal hidden">
-      <div class="modal-content">
-        <span onclick="toggleInfo()" class="close">x</span>
-        <h1>Monolith+</h1>
-        <p>🌱 The progress counter increments every <b>100 characters</b> typed.</p>
-        <p>🧮 To perform <b>mathematical operations</b>, start the line with <b>'='</b> and then write the algebraic expression. Press <b>'Enter'</b> to see the result.</p>
-        <p>📊 To create <b>graphic equation</b>, start the line with <b>'@'</b> and then write the algebraic expression with x (e.g. @x^2 + 1). Press <b>'Enter'</b> to see the graph.</p>
-        <p>🏷️ To <b>#tag</b> something important and find it easily, start the word with <b>'#'</b> and it will be linked to the monolith it belongs to. To view the <b>tagged words</b>, click the 🏷️ button.</p>
-        <p>📝 To create <b>cards</b>, click the button in the bottom right corner.</p>
-        <p>🖼️ <b>Drag and drop</b> images to a line to be added to the text.</p>
-        <p>📁 The text is <b>saved locally</b> in your browser. When inserting images, make sure they are lightweight or compressed.</p>
-
-        <p><br><i>Developed by <b>Renan Costa</b><br><a href="https://x.com/MonolithPlus" target="_blank">@MonolithPlus</a></i><br></p>
-        <br><small>📜 All rights reserved</small>
-        <br><small>⚙️ Version 1.2</small>
-      </div>
-    </div>
 
     <!-- Painel de Emojis -->
     <div id="emojiPanel" class="emoji-panel hidden">
